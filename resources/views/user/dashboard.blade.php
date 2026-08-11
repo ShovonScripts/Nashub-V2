@@ -202,6 +202,112 @@
         </div>
     </div>
 
+    {{-- Refer & Earn --}}
+    <div class="glass-card p-5 sm:p-6 animate-slide-up" x-data="{ copiedCode: false, copiedLink: false }">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold">Refer &amp; Earn</h2>
+                    <p class="text-xs text-gray-500 dark:text-white/40">Invite friends to NasHub and earn credit towards your hosting.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 flex-shrink-0">
+                <div class="text-right">
+                    <p class="text-[10px] sm:text-xs text-gray-500 dark:text-white/40 uppercase tracking-wide">Available Credit</p>
+                    <p class="text-lg sm:text-xl font-bold text-pink-400">{{ '£' . number_format($referralBalance / 100, 2) }}</p>
+                </div>
+                @if(!$referralEnabled)
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-yellow-500/15 text-yellow-400 whitespace-nowrap">Coming soon</span>
+                @endif
+            </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <p class="text-[10px] sm:text-xs text-gray-500 dark:text-white/40 uppercase tracking-wide mb-1.5">Your Referral Code</p>
+                <div class="flex items-center gap-2 glass rounded-xl px-3 sm:px-4 py-3">
+                    <span class="text-sm sm:text-base font-mono font-bold tracking-widest">{{ $referralCode }}</span>
+                    <button @click="navigator.clipboard.writeText('{{ $referralCode }}'); copiedCode = true; setTimeout(() => copiedCode = false, 2000);" class="ml-auto p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-400 hover:text-orange-500 flex-shrink-0" title="Copy code">
+                        <svg x-show="!copiedCode" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <svg x-show="copiedCode" class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+                        <span x-show="copiedCode" class="text-xs text-green-400 ml-1" x-text="'Copied!'"></span>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <p class="text-[10px] sm:text-xs text-gray-500 dark:text-white/40 uppercase tracking-wide mb-1.5">Your Referral Link</p>
+                <div class="flex items-center gap-2 glass rounded-xl px-3 sm:px-4 py-3 min-w-0">
+                    <span class="text-xs sm:text-sm text-gray-500 dark:text-white/50 truncate">{{ $referralLink }}</span>
+                    <button @click="navigator.clipboard.writeText('{{ $referralLink }}'); copiedLink = true; setTimeout(() => copiedLink = false, 2000);" class="ml-auto p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-400 hover:text-orange-500 flex-shrink-0" title="Copy link">
+                        <svg x-show="!copiedLink" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                        <svg x-show="copiedLink" class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+                        <span x-show="copiedLink" class="text-xs text-green-400 ml-1" x-text="'Copied!'"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-semibold">Your Referrals</h3>
+                <span class="text-xs text-gray-500 dark:text-white/40">{{ $referrals->count() }} total</span>
+            </div>
+
+            @if($referrals->count() > 0)
+            <div class="overflow-x-auto rounded-xl border border-black/5 dark:border-white/5">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="text-left text-[10px] sm:text-xs uppercase tracking-wider text-gray-500 dark:text-white/40 bg-black/5 dark:bg-white/5">
+                            <th class="px-3 sm:px-4 py-3">Referral</th>
+                            <th class="px-3 sm:px-4 py-3">Date</th>
+                            <th class="px-3 sm:px-4 py-3 text-right">Reward</th>
+                            <th class="px-3 sm:px-4 py-3 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-black/5 dark:divide-white/5">
+                        @foreach($referrals as $referral)
+                        <tr>
+                            <td class="px-3 sm:px-4 py-3 min-w-0">
+                                @if($referral->referredUser)
+                                <p class="font-medium truncate">{{ $referral->referredUser->name }}</p>
+                                <p class="text-xs text-gray-500 dark:text-white/40 truncate">{{ $referral->referredUser->email }}</p>
+                                @else
+                                <p class="text-gray-500 dark:text-white/40">Referral</p>
+                                @endif
+                            </td>
+                            <td class="px-3 sm:px-4 py-3 whitespace-nowrap text-xs text-gray-500 dark:text-white/40">{{ $referral->created_at->format('d M Y') }}</td>
+                            <td class="px-3 sm:px-4 py-3 text-right whitespace-nowrap text-sm font-medium">{{ $referral->reward_amount !== null ? '£' . number_format($referral->reward_amount / 100, 2) : '—' }}</td>
+                            <td class="px-3 sm:px-4 py-3 text-right whitespace-nowrap">
+                                @php
+                                    $badge = match($referral->status) {
+                                        'pending_verification' => ['Pending verification', 'bg-yellow-500/15 text-yellow-400'],
+                                        'rewarded_pending_hold' => ['On hold', 'bg-blue-500/15 text-blue-400'],
+                                        'rewarded' => ['Rewarded', 'bg-green-500/15 text-green-400'],
+                                        'expired' => ['Expired', 'bg-gray-500/15 text-gray-400'],
+                                        'cancelled' => ['Cancelled', 'bg-gray-500/15 text-gray-400'],
+                                        default => [ucfirst(str_replace('_', ' ', $referral->status)), 'bg-gray-500/15 text-gray-400'],
+                                    };
+                                @endphp
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold {{ $badge[1] }}" title="{{ $referral->status === 'rewarded_pending_hold' && $referral->hold_until ? 'Unlocks ' . $referral->hold_until->format('d M Y') : '' }}">{{ $badge[0] }}</span>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
+            <div class="text-center py-8 rounded-xl border border-dashed border-black/10 dark:border-white/10">
+                <svg class="w-10 h-10 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <p class="text-sm text-gray-500 dark:text-white/50">No referrals yet</p>
+                <p class="text-xs text-gray-500 dark:text-white/40 mt-1">Share your code or link to get started.</p>
+            </div>
+            @endif
+        </div>
+    </div>
+
     {{-- Subscription & Billing Status --}}
     @if($profile && $profile->domain_type)
     <div class="animate-slide-up">

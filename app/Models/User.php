@@ -40,6 +40,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
+        'referral_code',
     ];
 
     protected $hidden = [

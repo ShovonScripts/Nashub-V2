@@ -5,14 +5,32 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\Payment;
+use App\Models\Referral;
 use App\Models\UpdateRequest;
 use App\Models\SupportToken;
+use App\Services\ReferralCreditService;
+use App\Services\ReferralService;
 
 class DashboardController extends Controller
 {
     public function index()
     {
         $user = auth()->user()->load('profile.sections');
+
+        $referralService = app(ReferralService::class);
+        $referralCreditService = app(ReferralCreditService::class);
+
+        $referralService->ensureCode($user);
+
+        $referralCode = $user->referral_code;
+        $referralLink = route('register', ['ref' => $referralCode]);
+        $referralBalance = $referralCreditService->availableBalance($user);
+        $referralEnabled = $referralService->enabled();
+        $referrals = Referral::where('referrer_user_id', $user->id)
+            ->with('referredUser')
+            ->latest()
+            ->take(20)
+            ->get();
 
         $profile = $user->profile;
         $latestApplication = $user->applications()->latest()->first();
@@ -112,7 +130,12 @@ class DashboardController extends Controller
             'avatarCount',
             'totalMediaFiles',
             'setupFeePaid',
-            'hasDomain'
+            'hasDomain',
+            'referralCode',
+            'referralLink',
+            'referralBalance',
+            'referralEnabled',
+            'referrals'
         ));
     }
 }
