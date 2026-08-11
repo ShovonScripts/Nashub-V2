@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property int|null $referred_user_id
  * @property string $referral_code
  * @property string $status
+ * @property bool $is_fraud
+ * @property string|null $fraud_reason
+ * @property \Illuminate\Support\Carbon|null $flagged_at
  * @property int|null $reward_amount
  * @property \Illuminate\Support\Carbon|null $hold_until
  * @property \Illuminate\Support\Carbon|null $finalized_at
@@ -34,6 +37,9 @@ class Referral extends Model
         'referred_user_id',
         'referral_code',
         'status',
+        'is_fraud',
+        'fraud_reason',
+        'flagged_at',
         'reward_amount',
         'hold_until',
         'finalized_at',
@@ -44,6 +50,8 @@ class Referral extends Model
     protected function casts(): array
     {
         return [
+            'is_fraud' => 'boolean',
+            'flagged_at' => 'datetime',
             'reward_amount' => 'integer',
             'hold_until' => 'datetime',
             'finalized_at' => 'datetime',
@@ -51,6 +59,11 @@ class Referral extends Model
     }
 
     public function referrer()
+    {
+        return $this->belongsTo(User::class, 'referrer_user_id');
+    }
+
+    public function referrerUser()
     {
         return $this->belongsTo(User::class, 'referrer_user_id');
     }
@@ -63,5 +76,22 @@ class Referral extends Model
     public function credit()
     {
         return $this->hasOne(ReferralCredit::class);
+    }
+
+    public function credits()
+    {
+        return $this->hasMany(ReferralCredit::class);
+    }
+
+    public function usages()
+    {
+        return $this->hasManyThrough(
+            ReferralCreditUsage::class,
+            ReferralCredit::class,
+            'referral_id',
+            'credit_id',
+            'id',
+            'id'
+        );
     }
 }

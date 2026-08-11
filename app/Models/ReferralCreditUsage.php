@@ -42,7 +42,7 @@ class ReferralCreditUsage extends Model
 
     public function credit()
     {
-        return $this->belongsTo(ReferralCredit::class);
+        return $this->belongsTo(ReferralCredit::class, 'credit_id');
     }
 
     public function payment()

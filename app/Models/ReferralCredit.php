@@ -51,6 +51,6 @@ class ReferralCredit extends Model
 
     public function usages()
     {
-        return $this->hasMany(ReferralCreditUsage::class);
+        return $this->hasMany(ReferralCreditUsage::class, 'credit_id');
     }
 }

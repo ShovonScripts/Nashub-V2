@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Actions\Payment\CheckoutResult;
 use App\Models\Payment;
+use App\Models\Referral;
 use App\Models\ReferralCredit;
 use App\Models\ReferralCreditUsage;
 use App\Models\Setting;
@@ -119,6 +120,63 @@ class ReferralCreditService
             $data['final_amount'] = max(0, $itemAmount - $data['discount_amount']);
         }
         unset($data);
+    }
+
+    public function adminAdjustBalance(User $user, int $delta, string $reason = null): void
+    {
+        if ($delta === 0) {
+            return;
+        }
+
+        DB::transaction(function () use ($user, $delta, $reason) {
+            if ($delta > 0) {
+                $referral = Referral::create([
+                    'referrer_user_id' => $user->id,
+                    'referral_code' => 'ADJ-' . $this->referralService->generateCode(),
+                    'status' => Referral::STATUS_REWARDED,
+                    'reward_amount' => $delta,
+                    'finalized_at' => now(),
+                ]);
+
+                ReferralCredit::create([
+                    'user_id' => $user->id,
+                    'referral_id' => $referral->id,
+                    'amount' => $delta,
+                    'remaining' => $delta,
+                    'status' => ReferralCredit::STATUS_AVAILABLE,
+                ]);
+
+                return;
+            }
+
+            $toRemove = -$delta;
+            $removed = 0;
+
+            $credits = ReferralCredit::where('user_id', $user->id)
+                ->where('status', ReferralCredit::STATUS_AVAILABLE)
+                ->where('remaining', '>', 0)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get();
+
+            foreach ($credits as $credit) {
+                if ($removed >= $toRemove) {
+                    break;
+                }
+
+                $take = min($credit->remaining, $toRemove - $removed);
+                $credit->remaining -= $take;
+                $credit->status = $credit->remaining === 0
+                    ? ReferralCredit::STATUS_CONSUMED
+                    : ReferralCredit::STATUS_AVAILABLE;
+                $credit->save();
+                $removed += $take;
+            }
+
+            if ($removed < $toRemove) {
+                throw new \RuntimeException('Insufficient available referral credit for negative adjustment.');
+            }
+        });
     }
 
     public function reserve(User $user, int $amount, string $type): array

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Referral;
 use App\Models\ReferralCredit;
+use App\Models\ReferralCreditUsage;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -235,6 +236,43 @@ class ReferralService
                 'status' => ReferralCredit::STATUS_AVAILABLE,
             ]);
         });
+    }
+
+    public function adminVoid(Referral $referral, string $reason = null): void
+    {
+        DB::transaction(function () use ($referral, $reason) {
+            if (!in_array($referral->status, [Referral::STATUS_REWARDED_PENDING_HOLD, Referral::STATUS_PENDING_VERIFICATION], true)) {
+                return;
+            }
+
+            $referral->update([
+                'status' => Referral::STATUS_CANCELLED,
+                'finalized_at' => now(),
+                'fraud_reason' => $reason,
+            ]);
+
+            ReferralCredit::where('referral_id', $referral->id)
+                ->where('status', ReferralCredit::STATUS_AVAILABLE)
+                ->update(['status' => ReferralCredit::STATUS_EXPIRED]);
+        });
+    }
+
+    public function adminFlagFraud(Referral $referral, string $reason = null): void
+    {
+        $referral->update([
+            'is_fraud' => true,
+            'fraud_reason' => $reason,
+            'flagged_at' => $referral->flagged_at ?? now(),
+        ]);
+    }
+
+    public function adminClearFraud(Referral $referral): void
+    {
+        $referral->update([
+            'is_fraud' => false,
+            'fraud_reason' => null,
+            'flagged_at' => null,
+        ]);
     }
 
     private function truthy(mixed $value): bool

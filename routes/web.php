@@ -32,6 +32,7 @@ use App\Http\Controllers\Admin\SeoController as AdminSeoController;
 use App\Http\Controllers\Admin\AddonController as AdminAddonController;
 use App\Http\Controllers\Admin\ContactSubmissionController as AdminContactSubmissionController;
 use App\Http\Controllers\Admin\CouponController as AdminCouponController;
+use App\Http\Controllers\Admin\ReferralController as AdminReferralController;
 use App\Http\Controllers\Admin\AuditController as AdminAuditController;
 use App\Http\Controllers\Admin\AdminNoteController as AdminAdminNoteController;
 use App\Http\Controllers\Admin\PricingController as AdminPricingController;
@@ -163,6 +164,14 @@ Route::middleware(['auth', 'verified', 'admin', 'throttle:admin', 'log.admin.aud
     // Coupons management
     Route::resource('coupons', AdminCouponController::class)->except(['show']);
     Route::post('/coupons/{id}/toggle-active', [AdminCouponController::class, 'toggleActive'])->name('coupons.toggle-active');
+
+    // Referrals management
+    Route::get('/referrals', [AdminReferralController::class, 'index'])->name('referrals.index');
+    Route::get('/referrals/{id}', [AdminReferralController::class, 'show'])->name('referrals.show');
+    Route::post('/referrals/{id}/void', [AdminReferralController::class, 'void'])->name('referrals.void');
+    Route::post('/referrals/{id}/flag-fraud', [AdminReferralController::class, 'flagFraud'])->name('referrals.flag-fraud');
+    Route::post('/referrals/{id}/clear-fraud', [AdminReferralController::class, 'clearFraud'])->name('referrals.clear-fraud');
+    Route::post('/referrals/adjust-credit', [AdminReferralController::class, 'adjustCredit'])->name('referrals.adjust-credit');
 
     // Add-ons management
     Route::resource('addons', AdminAddonController::class)->except(['show']);
