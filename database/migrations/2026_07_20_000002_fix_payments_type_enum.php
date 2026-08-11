@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        DB::statement("ALTER TABLE payments MODIFY COLUMN type ENUM('setup_fee', 'maintenance', 'major_update', 'additional_update', 'addon_purchase') NOT NULL");
+
+        DB::table('payments')->where('type', 'monthly_renewal')->update(['type' => 'maintenance']);
+    }
+
+    public function down(): void
+    {
+        DB::table('payments')->where('type', 'maintenance')->update(['type' => 'monthly_renewal']);
+
+        DB::statement("ALTER TABLE payments MODIFY COLUMN type ENUM('setup_fee', 'monthly_renewal', 'major_update', 'additional_update', 'addon_purchase') NOT NULL");
+    }
+};
