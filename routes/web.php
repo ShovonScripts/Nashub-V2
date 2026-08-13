@@ -139,7 +139,8 @@ Route::middleware(['auth', 'verified'])->prefix('user')->name('user.')->group(fu
     Route::post('/packages', [UserPackageController::class, 'store'])->name('packages.store');
     Route::post('/packages/check-slug', [UserPackageController::class, 'checkSlug'])->name('packages.check-slug');
 
-    Route::resource('media', UserMediaController::class);
+    Route::resource('media', UserMediaController::class)->except('store');
+    Route::post('media', [UserMediaController::class, 'store'])->name('media.store')->middleware('throttle:media');
 
     Route::resource('update-requests', UserUpdateRequestController::class)->except(['edit', 'update', 'destroy']);
 

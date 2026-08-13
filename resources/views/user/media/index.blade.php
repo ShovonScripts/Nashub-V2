@@ -247,7 +247,7 @@
             @foreach($media as $file)
             <div class="glass rounded-2xl p-4 hover:bg-white/5 transition group">
                 @if(in_array($file->file_type, ['avatar', 'project_image', 'gallery']))
-                <button @click="previewUrl = '{{ $file->getUrl() }}'; previewName = '{{ $file->original_name }}'" class="w-full text-left">
+                <button @click="previewUrl = @js($file->getUrl()); previewName = @js($file->original_name)" class="w-full text-left">
                     <img src="{{ $file->getUrl() }}" alt="{{ $file->original_name }}" loading="lazy" class="w-full h-32 object-cover rounded-xl mb-3 cursor-pointer hover:opacity-80 transition-opacity">
                 </button>
                 @else
@@ -260,7 +260,7 @@
                         <p class="font-medium text-sm truncate">{{ $file->original_name }}</p>
                         <p class="text-xs text-gray-500 dark:text-white/40 mt-0.5 capitalize">{{ str_replace('_', ' ', $file->file_type) }} · {{ number_format($file->size / 1024, 1) }}KB</p>
                     </div>
-                    <button @click="deleteId = {{ $file->id }}; deleteName = '{{ $file->original_name }}'" class="text-red-400 hover:text-red-300 text-xs font-medium transition">Delete</button>
+                    <button @click="deleteId = {{ $file->id }}; deleteName = @js($file->original_name)" class="text-red-400 hover:text-red-300 text-xs font-medium transition">Delete</button>
                 </div>
                 <a href="{{ route('user.media.show', $file->id) }}" class="inline-block mt-2 text-xs text-orange-400 hover:underline">View Details →</a>
             </div>
