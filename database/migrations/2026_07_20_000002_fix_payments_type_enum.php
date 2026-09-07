@@ -9,7 +9,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::statement("ALTER TABLE payments MODIFY COLUMN type ENUM('setup_fee', 'maintenance', 'major_update', 'additional_update', 'addon_purchase') NOT NULL");
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement("ALTER TABLE payments MODIFY COLUMN type ENUM('setup_fee', 'maintenance', 'major_update', 'additional_update', 'addon_purchase') NOT NULL");
+        }
 
         DB::table('payments')->where('type', 'monthly_renewal')->update(['type' => 'maintenance']);
     }
@@ -18,6 +20,8 @@ return new class extends Migration
     {
         DB::table('payments')->where('type', 'maintenance')->update(['type' => 'monthly_renewal']);
 
-        DB::statement("ALTER TABLE payments MODIFY COLUMN type ENUM('setup_fee', 'monthly_renewal', 'major_update', 'additional_update', 'addon_purchase') NOT NULL");
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement("ALTER TABLE payments MODIFY COLUMN type ENUM('setup_fee', 'monthly_renewal', 'major_update', 'additional_update', 'addon_purchase') NOT NULL");
+        }
     }
 };

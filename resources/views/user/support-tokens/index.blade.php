@@ -113,7 +113,7 @@
                 </thead>
                 <tbody>
                     @foreach($tokens as $token)
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                    <tr class="border-b border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5 transition">
                         <td class="p-4 sm:px-6 font-mono font-semibold text-sm">{{ $token->token_number }}</td>
                         <td class="p-4 sm:px-6 text-sm max-w-xs truncate">{{ $token->subject }}</td>
                         <td class="p-4 sm:px-6 text-sm capitalize">{{ $token->category }}</td>

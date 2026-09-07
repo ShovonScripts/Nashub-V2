@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Addon;
 use App\Models\AddonUser;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Stripe\StripeClient;
 
 class AddonController extends Controller
@@ -148,6 +149,10 @@ class AddonController extends Controller
         }
 
         if ($request->hasFile('image')) {
+            // Auto-delete the file that is being replaced
+            if ($addon->image && Storage::disk('public')->exists($addon->image)) {
+                Storage::disk('public')->delete($addon->image);
+            }
             $data['image'] = $request->file('image')->store('addons', 'public');
         }
 
@@ -171,6 +176,8 @@ class AddonController extends Controller
     public function destroy($id)
     {
         $addon = Addon::findOrFail($id);
+
+        // The Addon model's deleting hook removes the image file.
         $addon->delete();
 
         return back()->with('success', 'Add-on removed.');

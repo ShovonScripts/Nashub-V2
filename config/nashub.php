@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // Override for the legacy public/uploads directory root (used in tests).
+    'uploads_directory' => null,
+
     'pricing' => [
         'subdomain' => [
             'setup_fee' => 1000,

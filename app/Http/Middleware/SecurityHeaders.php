@@ -46,7 +46,7 @@ class SecurityHeaders
 
         $formAction = $isLocal
             ? "form-action 'self' $appHost http://localhost:8000"
-            : "form-action 'self'";
+            : "form-action 'self' $appHost https://checkout.stripe.com";
 
         $response->headers->set('Content-Security-Policy',
             "default-src 'self'; " .
@@ -56,6 +56,7 @@ class SecurityHeaders
             "img-src 'self' data: https:; " .
             "$connectSrc; " .
             "$formAction; " .
+            "frame-src https://www.youtube.com https://youtube.com; " .
             "frame-ancestors 'none'; " .
             "base-uri 'self'; " .
             "object-src 'none'"

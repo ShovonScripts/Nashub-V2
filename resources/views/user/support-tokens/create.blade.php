@@ -48,6 +48,19 @@
                     </p>
                     <p class="text-gray-600 dark:text-white/60 mt-1">Once submitted, our team will review your ticket and respond. You will receive an email notification when we reply. You can track all your tickets from your dashboard.</p>
                 </div>
+
+                <div class="p-4 rounded-2xl bg-orange-500/5 border border-orange-500/10">
+                    <p class="font-semibold text-orange-400 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                        File Attachment Limits
+                    </p>
+                    <p class="text-gray-600 dark:text-white/60 mt-1">
+                        <strong>Max file size:</strong> 5MB per file<br>
+                        <strong>Allowed types:</strong> JPG, PNG, GIF, PDF, DOC, DOCX, TXT<br>
+                        <strong>Max files:</strong> 3 attachments per ticket<br><br>
+                        <span class="text-xs text-gray-500 dark:text-white/40">Tip: Compress images before uploading. For large files, use a file sharing service and paste the link in your message.</span>
+                    </p>
+                </div>
             </div>
         </div>
     </div>

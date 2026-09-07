@@ -109,7 +109,7 @@
                 </thead>
                 <tbody>
                     @foreach($requests as $req)
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                    <tr class="border-b border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5 transition">
                         <td class="p-4 sm:px-6 capitalize text-sm">{{ str_replace('_', ' ', $req->request_type) }}</td>
                         <td class="p-4 sm:px-6">
                             <span class="px-3 py-1 rounded-full text-xs font-medium

@@ -15,6 +15,9 @@ Schedule::command(SendMonthlyDigest::class)->monthlyOn(1, '08:00');
 Schedule::command(AutoCloseResolvedTickets::class)->dailyAt('03:00');
 Schedule::command('app:database-backup')->dailyAt('02:00')->withoutOverlapping(3600);
 
+// Clean up orphaned images/files no longer referenced by the database (weekly, safe sweep)
+Schedule::command('app:cleanup-orphan-files')->weekly()->sundays()->at('03:30')->withoutOverlapping(3600);
+
 // Monitor queue health — log warning if more than 50 jobs are pending
 Schedule::call(function () {
     $count = \Illuminate\Support\Facades\DB::table('jobs')->count();

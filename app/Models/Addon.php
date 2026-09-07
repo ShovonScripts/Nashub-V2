@@ -24,6 +24,16 @@ use Illuminate\Support\Facades\Storage;
  */
 class Addon extends Model
 {
+    protected static function booted(): void
+    {
+        // Auto-delete the image file whenever an add-on is removed.
+        static::deleting(function (Addon $addon) {
+            if ($addon->image && Storage::disk('public')->exists($addon->image)) {
+                Storage::disk('public')->delete($addon->image);
+            }
+        });
+    }
+
     protected $fillable = [
         'key',
         'name',

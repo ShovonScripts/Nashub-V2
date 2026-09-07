@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\HeroSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class PageSettingController extends Controller
 {
@@ -32,6 +33,10 @@ class PageSettingController extends Controller
         ]);
 
         if ($request->hasFile('background_image')) {
+            // Auto-delete the image that is being replaced
+            if ($setting->background_image && Storage::disk('public')->exists($setting->background_image)) {
+                Storage::disk('public')->delete($setting->background_image);
+            }
             $data['background_image'] = $request->file('background_image')->store('page-hero', 'public');
         }
 

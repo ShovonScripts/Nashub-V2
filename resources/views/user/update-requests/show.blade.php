@@ -19,6 +19,29 @@
             </span>
         </div>
 
+        {{-- Update Request Guide --}}
+        <div class="glass-card p-5 sm:p-6 animate-scale-in mb-6">
+            <x-user.guide title="Guide" id="update-request-show">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <x-user.guide-panel title="Understanding Status" color="blue">
+                        <strong>Pending:</strong> Your request is queued for review<br>
+                        <strong>In Progress:</strong> Our team is working on your changes<br>
+                        <strong>Completed:</strong> Changes are live on your portfolio<br>
+                        <strong>Rejected:</strong> Request was declined (see notes for why)
+                    </x-user.guide-panel>
+                    <x-user.guide-panel title="What Happens Next?" color="green">
+                        Our team reviews every request. Free updates are processed within 2-3 working days. If your request is rejected, you will see admin notes explaining why. You can submit a new request after addressing the feedback.
+                    </x-user.guide-panel>
+                </div>
+                <x-user.guide-panel title="Tips" color="gray">
+                    • Check back here for status updates on your request<br>
+                    • If rejected, read the admin notes carefully before resubmitting<br>
+                    • For urgent changes, contact support through the Support Tickets page<br>
+                    • Keep requests focused on one change for faster processing
+                </x-user.guide-panel>
+            </x-user.guide>
+        </div>
+
         <div class="space-y-4">
             <div class="flex justify-between items-center py-3 border-b border-gray-200 dark:border-white/10">
                 <span class="text-sm text-gray-500 dark:text-white/40">Type</span>

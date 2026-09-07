@@ -153,7 +153,7 @@
 
             <div class="hidden sm:block mb-6">
                 <div class="flex items-center justify-between relative">
-                    <div class="absolute top-5 left-0 right-0 h-0.5 bg-gray-800 dark:bg-white/5 rounded"></div>
+                    <div class="absolute top-5 left-0 right-0 h-0.5 bg-gray-200 dark:bg-white/5 rounded"></div>
                     @if($currentLevel > 0)
                     <div class="absolute top-5 left-0 h-0.5 bg-gradient-to-r from-orange-500 to-green-500 rounded transition-all duration-500" style="width: {{ ($currentLevel / (count($steps) - 1)) * 100 }}%"></div>
                     @endif
@@ -169,7 +169,7 @@
                                 @if($isCompleted) bg-green-500 text-white shadow-lg shadow-green-500/20
                                 @elseif($isCurrent) bg-orange-500 text-white shadow-lg shadow-orange-500/30 ring-4 ring-orange-500/20
                                 @elseif($app->status === 'rejected') bg-red-500/20 text-red-400 border border-red-500/30
-                                @else bg-gray-800 dark:bg-white/5 text-gray-500 dark:text-white/20 border border-gray-700 dark:border-white/10 @endif">
+                                @else bg-gray-200 dark:bg-white/5 text-gray-500 dark:text-white/20 border border-gray-300 dark:border-white/10 @endif">
                                 @if($isCompleted)
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                 @else
@@ -199,7 +199,7 @@
                                 @if($isCompleted) bg-green-500 text-white
                                 @elseif($isCurrent) bg-orange-500 text-white
                                 @elseif($app->status === 'rejected') bg-red-500/20 text-red-400 border border-red-500/30
-                                @else bg-gray-800 dark:bg-white/5 text-gray-500 dark:text-white/20 border border-gray-700 dark:border-white/10 @endif">
+                                @else bg-gray-200 dark:bg-white/5 text-gray-500 dark:text-white/20 border border-gray-300 dark:border-white/10 @endif">
                                 @if($isCompleted)
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                 @else
@@ -209,7 +209,7 @@
                             @if(!$isLast)
                             <div class="w-0.5 h-8 rounded
                                 @if($isCompleted) bg-green-500
-                                @else bg-gray-800 dark:bg-white/10 @endif"></div>
+                                @else bg-gray-200 dark:bg-white/10 @endif"></div>
                             @endif
                         </div>
                         <div class="pb-4">
@@ -228,8 +228,8 @@
                 <div class="flex gap-3">
                     <svg class="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <div>
-                        <p class="text-sm font-medium text-purple-300 mb-1">Admin Feedback</p>
-                        <p class="text-sm text-purple-200/70">{{ $app->admin_notes }}</p>
+                        <p class="text-sm font-medium text-purple-700 dark:text-purple-300 mb-1">Admin Feedback</p>
+                        <p class="text-sm text-purple-800 dark:text-purple-200/70">{{ $app->admin_notes }}</p>
                     </div>
                 </div>
             </div>
@@ -240,8 +240,8 @@
                 <div class="flex gap-3">
                     <svg class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <div>
-                        <p class="text-sm font-medium text-red-300 mb-1">Rejection Reason</p>
-                        <p class="text-sm text-red-200/70">{{ $app->admin_notes }}</p>
+                        <p class="text-sm font-medium text-red-700 dark:text-red-300 mb-1">Rejection Reason</p>
+                        <p class="text-sm text-red-800 dark:text-red-200/70">{{ $app->admin_notes }}</p>
                     </div>
                 </div>
             </div>
@@ -252,8 +252,8 @@
                 <div class="flex gap-3">
                     <svg class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <div>
-                        <p class="text-sm font-medium text-yellow-300 mb-1">In Progress</p>
-                        <p class="text-sm text-yellow-200/70">Our team is reviewing your application. This usually takes 2 to 3 working days.</p>
+                        <p class="text-sm font-medium text-yellow-700 dark:text-yellow-300 mb-1">In Progress</p>
+                        <p class="text-sm text-yellow-800 dark:text-yellow-200/70">Our team is reviewing your application. This usually takes 2 to 3 working days.</p>
                     </div>
                 </div>
             </div>
@@ -264,8 +264,8 @@
                 <div class="flex gap-3 flex-col sm:flex-row sm:items-start">
                     <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     <div class="flex-1">
-                        <p class="text-sm font-medium text-green-300 mb-1">Portfolio is Live!</p>
-                        <p class="text-sm text-green-200/70 mb-3">Your portfolio is now publicly accessible. Share it with the world!</p>
+                        <p class="text-sm font-medium text-green-700 dark:text-green-300 mb-1">Portfolio is Live!</p>
+                        <p class="text-sm text-green-800 dark:text-green-200/70 mb-3">Your portfolio is now publicly accessible. Share it with the world!</p>
                         @if($app->profile?->portfolio_url)
                         <div class="flex flex-wrap gap-2">
                             <a href="{{ $app->profile->portfolio_url }}" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg bg-green-500/15 text-green-400 font-medium hover:bg-green-500/25 transition">View Portfolio</a>

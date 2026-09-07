@@ -75,16 +75,44 @@
             <a href="{{ route('admin.applications.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.applications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 Applications
+                @if(isset($adminPendingApplicationCount) && $adminPendingApplicationCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminPendingApplicationCount }}</span>
+                @endif
             </a>
             <a href="{{ route('admin.update-requests.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.update-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                 Update Requests
+                @if(isset($adminPendingUpdateRequestCount) && $adminPendingUpdateRequestCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminPendingUpdateRequestCount }}</span>
+                @endif
             </a>
 
             <p class="px-4 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-white/30">Support</p>
             <a href="{{ route('admin.support-tokens.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.support-tokens.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h8M8 14h5M9 3h6a2 2 0 012 2v1h1a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h1V5a2 2 0 012-2z"></path></svg>
                 Support Tickets
+                @if(isset($adminOpenTicketCount) && $adminOpenTicketCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminOpenTicketCount }}</span>
+                @endif
+            </a>
+
+            <p class="px-4 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-white/30">Requests</p>
+            <a href="{{ route('admin.website-requests.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.website-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                Website Requests
+                @if(isset($adminPendingWebsiteRequestCount) && $adminPendingWebsiteRequestCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminPendingWebsiteRequestCount }}</span>
+                @endif
+            </a>
+
+            <p class="px-4 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-white/30">Finance</p>
+            <a href="{{ route('admin.payments.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.payments.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                Payments
+            </a>
+            <a href="{{ route('admin.coupons.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.coupons.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A 2 2 0 013 12V7a4 4 0 014-4z"/></svg>
+                Coupons
             </a>
 
             <p class="px-4 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-white/30">Finance</p>
@@ -122,6 +150,10 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 Home Hero
             </a>
+            <a href="{{ route('admin.overview-video.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.overview-video.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Overview Video
+            </a>
             <a href="{{ route('admin.testimonials.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.testimonials.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
                 Testimonials
@@ -137,6 +169,9 @@
             <a href="{{ route('admin.contact-submissions.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.contact-submissions.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 Contact Messages
+                @if(isset($adminUnreadMessageCount) && $adminUnreadMessageCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminUnreadMessageCount }}</span>
+                @endif
             </a>
             <a href="{{ route('admin.announcement.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.announcement.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
@@ -153,6 +188,9 @@
                 <a href="{{ route('admin.notifications.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.notifications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
                     Notifications
+                    @if(isset($adminUnreadNotificationCount) && $adminUnreadNotificationCount > 0)
+                    <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminUnreadNotificationCount }}</span>
+                    @endif
                 </a>
                 <a href="{{ route('admin.notification-preferences.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.notification-preferences.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
@@ -219,16 +257,34 @@
                 <a href="{{ route('admin.applications.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.applications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     Applications
+                    @if(isset($adminPendingApplicationCount) && $adminPendingApplicationCount > 0)
+                    <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminPendingApplicationCount }}</span>
+                    @endif
                 </a>
                 <a href="{{ route('admin.update-requests.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.update-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                     Update Requests
+                    @if(isset($adminPendingUpdateRequestCount) && $adminPendingUpdateRequestCount > 0)
+                    <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminPendingUpdateRequestCount }}</span>
+                    @endif
                 </a>
 
                 <p class="px-4 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-white/30">Support</p>
                 <a href="{{ route('admin.support-tokens.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.support-tokens.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h8M8 14h5M9 3h6a2 2 0 012 2v1h1a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h1V5a2 2 0 012-2z"></path></svg>
                     Support Tickets
+                    @if(isset($adminOpenTicketCount) && $adminOpenTicketCount > 0)
+                    <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminOpenTicketCount }}</span>
+                    @endif
+                </a>
+
+                <p class="px-4 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-white/30">Requests</p>
+                <a href="{{ route('admin.website-requests.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.website-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                    Website Requests
+                    @if(isset($adminPendingWebsiteRequestCount) && $adminPendingWebsiteRequestCount > 0)
+                    <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminPendingWebsiteRequestCount }}</span>
+                    @endif
                 </a>
 
             <p class="px-4 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-white/30">Finance</p>
@@ -278,9 +334,16 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     Home Hero
                 </a>
+                <a href="{{ route('admin.overview-video.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.overview-video.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Overview Video
+                </a>
                     <a href="{{ route('admin.contact-submissions.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.contact-submissions.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                         Contact Messages
+                        @if(isset($adminUnreadMessageCount) && $adminUnreadMessageCount > 0)
+                        <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminUnreadMessageCount }}</span>
+                        @endif
                     </a>
                     <a href="{{ route('admin.announcement.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.announcement.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
@@ -297,6 +360,9 @@
                     <a href="{{ route('admin.notifications.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.notifications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
                         Notifications
+                        @if(isset($adminUnreadNotificationCount) && $adminUnreadNotificationCount > 0)
+                        <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $adminUnreadNotificationCount }}</span>
+                        @endif
                     </a>
                     <a href="{{ route('admin.notification-preferences.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('admin.notification-preferences.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
@@ -352,6 +418,13 @@
                     <h1 class="text-base sm:text-xl font-semibold text-gray-800 dark:text-white/90 truncate">@yield('page_title', 'Dashboard')</h1>
                 </div>
                 <div class="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+                    <a href="{{ route('admin.support-tokens.index') }}" class="relative p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-400 dark:text-white/40 hover:text-orange-500" title="Open Support Tickets">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                        @php $totalAdminNotifications = ($adminPendingApplicationCount ?? 0) + ($adminPendingUpdateRequestCount ?? 0) + ($adminOpenTicketCount ?? 0) + ($adminUnreadMessageCount ?? 0) + ($adminUnreadNotificationCount ?? 0) + ($adminPendingWebsiteRequestCount ?? 0); @endphp
+                        @if($totalAdminNotifications > 0)
+                        <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-orange-500 text-[9px] font-bold text-white flex items-center justify-center">{{ $totalAdminNotifications > 9 ? '9+' : $totalAdminNotifications }}</span>
+                        @endif
+                    </a>
                     <button @click="dark = !dark" class="hidden sm:flex p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-400 dark:text-white/40" title="Toggle theme">
                         <svg x-show="!dark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                         <svg x-show="dark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>

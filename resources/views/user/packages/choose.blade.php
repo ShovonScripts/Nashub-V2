@@ -173,6 +173,28 @@
         </p>
     </div>
 
+    {{-- Packages Guide --}}
+    <div class="glass-card p-5 sm:p-6 animate-scale-in">
+        <x-user.guide title="Guide" id="packages">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <x-user.guide-panel title="Choosing Your Domain" color="blue">
+                    Your domain is your portfolio's web address. Pick how you want your portfolio to appear online. Both options include professional setup and 3 months of free hosting.
+                </x-user.guide-panel>
+                <x-user.guide-panel title="Subdomain vs Custom Domain" color="green">
+                    <strong>Subdomain</strong> (yourname.nashub.uk): Free to set up, maintenance after 3 months.<br>
+                    <strong>Custom Domain</strong> (yourname.com): You own the domain, monthly or yearly maintenance.<br><br>
+                    Both include: Professional setup, hosting, and 1 free update per month.
+                </x-user.guide-panel>
+            </div>
+            <x-user.guide-panel title="Before You Choose" color="gray">
+                • Subdomain is great for getting started quickly and costs less<br>
+                • Custom domain is better for professional branding and SEO<br>
+                • You can always upgrade from subdomain to custom domain later<br>
+                • Domain cost is passed on at the same price we pay — no markup
+            </x-user.guide-panel>
+        </x-user.guide>
+    </div>
+
     {{-- Plan Selection Form --}}
     <form action="{{ route('user.packages.store', [], false) }}" method="POST" class="space-y-6" @submit="submitting = true">
         @csrf
@@ -274,9 +296,9 @@
                         </span>
                     </label>
                     <div class="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] glass-input rounded-xl overflow-hidden">
-                        <span class="px-3 sm:px-4 py-3 bg-white/5 text-gray-500 dark:text-white/40 text-xs sm:text-sm sm:border-r border-white/5 font-mono">https://</span>
+                        <span class="px-3 sm:px-4 py-3 bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-white/40 text-xs sm:text-sm sm:border-r border-gray-200 dark:border-white/5 font-mono">https://</span>
                         <input type="text" name="slug" x-model="slug" class="w-full px-3 sm:px-4 py-3 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/30 focus:outline-none text-sm sm:text-base" placeholder="yourname">
-                        <span class="px-3 sm:px-4 py-3 bg-white/5 text-gray-500 dark:text-white/40 text-xs sm:text-sm sm:border-l border-white/5 font-mono">.nashub.uk</span>
+                        <span class="px-3 sm:px-4 py-3 bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-white/40 text-xs sm:text-sm sm:border-l border-gray-200 dark:border-white/5 font-mono">.nashub.uk</span>
                     </div>
                     <div class="mt-2 flex items-center gap-2">
                         <template x-if="slug && slugChecking">
@@ -415,7 +437,7 @@
                             </span>
                         </label>
                         <div class="flex items-center glass-input rounded-xl overflow-hidden" :class="customDomain && !customDomainValid ? 'border-red-500' : ''">
-                            <span class="px-3 sm:px-4 py-3 bg-white/5 text-gray-500 dark:text-white/40 text-xs sm:text-sm border-r border-white/5 font-mono">https://</span>
+                            <span class="px-3 sm:px-4 py-3 bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-white/40 text-xs sm:text-sm border-r border-gray-200 dark:border-white/5 font-mono">https://</span>
                             <input type="text" name="custom_domain" x-model="customDomain" class="flex-1 px-3 sm:px-4 py-3 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/30 focus:outline-none text-sm sm:text-base" placeholder="yourname.com">
                         </div>
                         <template x-if="customDomain && !customDomainValid">
@@ -430,11 +452,11 @@
                         <div class="flex gap-3">
                             <svg class="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             <div class="text-sm">
-                                <p class="font-medium text-blue-300 mb-2">About Domain Names</p>
-                                <p class="text-blue-200/70 leading-relaxed">Simply enter the domain you want (e.g. yourname.com) and we will check its availability and handle the purchase on your behalf. The domain cost is passed on at the same price we pay — no markup.</p>
+                                <p class="font-medium text-blue-700 dark:text-blue-300 mb-2">About Domain Names</p>
+                                <p class="text-blue-800/70 dark:text-blue-200/70 leading-relaxed">Simply enter the domain you want (e.g. yourname.com) and we will check its availability and handle the purchase on your behalf. The domain cost is passed on at the same price we pay — no markup.</p>
                                 <div class="mt-3 pt-3 border-t border-blue-500/20">
-                                    <p class="text-blue-200/70">Not sure what domain to choose or need help finding one? Contact us and we will help you find the perfect domain.</p>
-                                    <a href="https://t.me/{{ config('nashub.support_telegram', 'nasdigital') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-blue-300 font-medium hover:underline">
+                                    <p class="text-blue-800/70 dark:text-blue-200/70">Not sure what domain to choose or need help finding one? Contact us and we will help you find the perfect domain.</p>
+                                    <a href="https://t.me/{{ config('nashub.support_telegram', 'nasdigital') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-blue-700 dark:text-blue-300 font-medium hover:underline">
                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.28-.02-.12.02-2.02 1.28-5.69 3.77-.54.37-1.03.55-1.47.54-.48-.01-1.41-.27-2.1-.5-.85-.28-1.52-.43-1.46-.9.03-.25.38-.5 1.04-.76 4.09-1.78 6.82-2.96 8.18-3.54 3.9-1.66 4.71-1.95 5.24-1.96.12 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/></svg>
                                         Contact us for domain help
                                     </a>
@@ -450,7 +472,7 @@
                             After your 3 free months, how would you like to pay?
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <label class="flex items-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-all" :class="maintenanceChoice === 'monthly' ? 'bg-purple-500/10 border-purple-400 text-white' : 'border-white/10 text-gray-500 dark:text-white/50 hover:border-white/30'">
+                            <label class="flex items-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-all" :class="maintenanceChoice === 'monthly' ? 'bg-purple-500/10 border-purple-400 text-white' : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-white/50 hover:border-purple-400/50 dark:hover:border-white/30'">
                                 <input type="radio" name="maintenance_preference" value="monthly" x-model="maintenanceChoice" class="sr-only">
                                 <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0" :class="maintenanceChoice === 'monthly' ? 'border-purple-400' : 'border-gray-400'">
                                     <div class="w-2 h-2 rounded-full" :class="maintenanceChoice === 'monthly' ? 'bg-purple-400' : ''"></div>
@@ -458,7 +480,7 @@
                                 <span class="text-sm font-medium">£{{ $formatted['custom_maint_monthly'] }}/month</span>
                             </label>
                             @if($yearlyPriceConfigured)
-                            <label class="flex items-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-all" :class="maintenanceChoice === 'yearly' ? 'bg-purple-500/10 border-purple-400 text-white' : 'border-white/10 text-gray-500 dark:text-white/50 hover:border-white/30'">
+                            <label class="flex items-center gap-2 px-4 py-3 rounded-xl border cursor-pointer transition-all" :class="maintenanceChoice === 'yearly' ? 'bg-purple-500/10 border-purple-400 text-white' : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-white/50 hover:border-purple-400/50 dark:hover:border-white/30'">
                                 <input type="radio" name="maintenance_preference" value="yearly" x-model="maintenanceChoice" class="sr-only">
                                 <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0" :class="maintenanceChoice === 'yearly' ? 'border-purple-400' : 'border-gray-400'">
                                     <div class="w-2 h-2 rounded-full" :class="maintenanceChoice === 'yearly' ? 'bg-purple-400' : ''"></div>
@@ -489,7 +511,7 @@
                 @php $owned = in_array($addon->id, $ownedAddonIds); @endphp
 
                 @if($owned)
-                <div class="flex items-start gap-4 glass rounded-2xl p-4 border border-white/5 opacity-60">
+                <div class="flex items-start gap-4 glass rounded-2xl p-4 border border-gray-200 dark:border-white/5 opacity-60">
                     <div class="mt-1 w-5 h-5 rounded bg-green-500/20 flex items-center justify-center flex-shrink-0">
                         <svg class="w-3 h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                     </div>

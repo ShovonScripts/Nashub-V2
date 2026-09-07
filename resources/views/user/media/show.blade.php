@@ -14,19 +14,19 @@
         @endif
 
         <div class="space-y-4">
-            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-white/10">
                 <span class="text-gray-500 dark:text-white/50 text-sm">File Name</span>
                 <span class="text-sm text-right max-w-[60%] truncate">{{ $media->original_name }}</span>
             </div>
-            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-white/10">
                 <span class="text-gray-500 dark:text-white/50 text-sm">Type</span>
                 <span class="capitalize text-sm">{{ str_replace('_', ' ', $media->file_type) }}</span>
             </div>
-            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-white/10">
                 <span class="text-gray-500 dark:text-white/50 text-sm">Size</span>
                 <span class="text-sm">{{ number_format($media->size / 1024, 1) }} KB</span>
             </div>
-            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-white/10">
                 <span class="text-gray-500 dark:text-white/50 text-sm">Uploaded</span>
                 <span class="text-sm">{{ $media->created_at->format('d M Y H:i') }}</span>
             </div>

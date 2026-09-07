@@ -11,6 +11,30 @@
         </div>
     </div>
 
+    {{-- Add-ons Guide --}}
+    <div class="glass-card p-5 sm:p-6 animate-scale-in">
+        <x-user.guide title="Guide" id="addons">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <x-user.guide-panel title="What Are Add-ons?" color="blue">
+                    Add-ons are extra features you can add to your portfolio. They are one-time purchases that enhance your site with capabilities like a contact form, extra pages, or domain connection.
+                </x-user.guide-panel>
+                <x-user.guide-panel title="How to Purchase" color="green">
+                    <strong>1.</strong> Browse the available add-ons below<br>
+                    <strong>2.</strong> Check the ones you want<br>
+                    <strong>3.</strong> Review the total price<br>
+                    <strong>4.</strong> Click "Purchase Selected Add-ons"<br>
+                    <strong>5.</strong> Complete payment on Stripe
+                </x-user.guide-panel>
+            </div>
+            <x-user.guide-panel title="Tips" color="gray">
+                • You need to purchase a package first before you can add add-ons<br>
+                • Add-on prices are shown including any discounts<br>
+                • Have a coupon code? Enter it before checkout for a discount<br>
+                • Add-ons are applied to your portfolio immediately after payment
+            </x-user.guide-panel>
+        </x-user.guide>
+    </div>
+
     @if(!$hasPackage)
     <div class="glass-card p-8 text-center animate-scale-in">
         <div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mx-auto mb-4">
@@ -144,7 +168,7 @@
                         </div>
                     </div>
                     @unless($owned)
-                    <div class="mt-4 pt-4 border-t border-white/5">
+                    <div class="mt-4 pt-4 border-t border-gray-200 dark:border-white/5">
                         <label class="flex items-center gap-3 cursor-pointer">
                             <input type="checkbox" name="addon_ids[]" value="{{ $addon->id }}"
                                 @change="toggleAddon({{ $addon->id }})"

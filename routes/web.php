@@ -42,6 +42,8 @@ use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\User\AddonController as UserAddonController;
 use App\Http\Controllers\User\BusinessCardController as UserBusinessCardController;
 use App\Http\Controllers\User\SupportTokenController;
+use App\Http\Controllers\Frontend\WebsiteRequestController;
+use App\Http\Controllers\Admin\WebsiteRequestController as AdminWebsiteRequestController;
 
 // ─────────────────────────────
 // SUPPORT TICKETS (User)
@@ -61,6 +63,7 @@ Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
 Route::get('/showcase', [ShowcaseController::class, 'index'])->name('showcase');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::middleware('throttle:contact')->post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::middleware('throttle:contact')->post('/website-request', [WebsiteRequestController::class, 'store'])->name('website-request.store');
 Route::get('/how-it-works', [HomeController::class, 'howItWorks'])->name('how-it-works');
 Route::get('/portfolio/{slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
@@ -156,6 +159,14 @@ Route::middleware(['auth', 'verified'])->prefix('user')->name('user.')->group(fu
     Route::post('/payments/subscription/cancel', [UserPaymentController::class, 'cancelSubscription'])->name('payments.subscription.cancel');
     Route::post('/payments/subscription/resume', [UserPaymentController::class, 'resumeSubscription'])->name('payments.subscription.resume');
     Route::get('/payments/invoice/{id}', [UserPaymentController::class, 'downloadInvoice'])->name('payments.invoice');
+
+    // ===== Account Settings =====
+    Route::get('/account/change-password', function () {
+        return view('user.account.change-password');
+    })->name('account.change-password');
+
+    // ===== Help Center =====
+    Route::get('/help', [\App\Http\Controllers\User\HelpCenterController::class, 'index'])->name('help');
 });
 
 // ─────────────────────────────
@@ -248,6 +259,9 @@ Route::middleware(['auth', 'verified', 'admin', 'throttle:admin', 'log.admin.aud
     Route::get('home-hero', [\App\Http\Controllers\Admin\HomeHeroController::class, 'edit'])->name('home-hero.edit');
     Route::post('home-hero', [\App\Http\Controllers\Admin\HomeHeroController::class, 'update'])->name('home-hero.update');
 
+    Route::get('overview-video', [\App\Http\Controllers\Admin\OverviewVideoController::class, 'index'])->name('overview-video.index');
+    Route::post('overview-video', [\App\Http\Controllers\Admin\OverviewVideoController::class, 'update'])->name('overview-video.update');
+
     Route::get('announcement', [\App\Http\Controllers\Admin\AnnouncementController::class, 'index'])->name('announcement.index');
     Route::post('announcement', [\App\Http\Controllers\Admin\AnnouncementController::class, 'update'])->name('announcement.update');
 
@@ -264,6 +278,11 @@ Route::middleware(['auth', 'verified', 'admin', 'throttle:admin', 'log.admin.aud
     Route::get('contact-submissions', [AdminContactSubmissionController::class, 'index'])->name('contact-submissions.index');
     Route::get('contact-submissions/{submission}', [AdminContactSubmissionController::class, 'show'])->name('contact-submissions.show');
     Route::post('contact-submissions/{submission}/reply', [AdminContactSubmissionController::class, 'reply'])->name('contact-submissions.reply');
+
+    Route::get('website-requests', [AdminWebsiteRequestController::class, 'index'])->name('website-requests.index');
+    Route::get('website-requests/{websiteRequest}', [AdminWebsiteRequestController::class, 'show'])->name('website-requests.show');
+    Route::put('website-requests/{websiteRequest}', [AdminWebsiteRequestController::class, 'update'])->name('website-requests.update');
+    Route::delete('website-requests/{websiteRequest}', [AdminWebsiteRequestController::class, 'destroy'])->name('website-requests.destroy');
 
     Route::prefix('support-tickets')->name('support-tokens.')->group(function () {
         Route::get('/', [\App\Http\Controllers\Admin\SupportTokenController::class, 'index'])->name('index');

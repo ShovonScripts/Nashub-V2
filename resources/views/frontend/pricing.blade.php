@@ -18,7 +18,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center animate-slide-up">
             <p class="text-orange-400 text-sm font-medium uppercase tracking-widest mb-3">Pricing</p>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight">
                 @if($hero?->title)
                     {{ $hero->title }}
                 @else
@@ -75,9 +75,28 @@
     </div>
     @endif
 
-    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-24">
+    <div class="max-w-4xl mx-auto mb-24" x-data="{ activePlan: 'subdomain' }">
+        <div class="flex justify-center mb-10">
+            <div class="inline-flex bg-white/5 border border-white/10 p-1.5 rounded-full relative w-full max-w-sm sm:max-w-2xl">
+                <button @click="activePlan = 'subdomain'" 
+                    :class="activePlan === 'subdomain' ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/20' : 'text-gray-400 dark:text-white/60 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'" 
+                    class="flex-1 relative px-4 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-full transition-all duration-300 text-center">
+                    NasHub Subdomain
+                </button>
+                <button @click="activePlan = 'custom'" 
+                    :class="activePlan === 'custom' ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/20' : 'text-gray-400 dark:text-white/60 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'" 
+                    class="flex-1 relative px-4 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-full transition-all duration-300 text-center">
+                    Custom Domain
+                </button>
+                <button @click="activePlan = 'website'" 
+                    :class="activePlan === 'website' ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/20' : 'text-gray-400 dark:text-white/60 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'" 
+                    class="flex-1 relative px-4 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-full transition-all duration-300 text-center">
+                    Custom Website
+                </button>
+            </div>
+        </div>
             {{-- Option 1: NasHub Subdomain (Main product) --}}
-            <div class="glass-strong rounded-3xl overflow-hidden border-orange-500/30 relative" data-reveal="pop">
+            <div x-show="activePlan === 'subdomain'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="glass-strong rounded-3xl overflow-hidden border-orange-500/30 relative" data-reveal="pop">
                 <div class="relative overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-orange-500/[0.07] to-transparent"></div>
                     <div class="absolute top-0 right-0 px-4 py-1.5 bg-orange-500 text-white text-[0.65rem] sm:text-xs font-bold uppercase tracking-wider rounded-bl-xl z-10">Popular</div>
@@ -137,7 +156,7 @@
             </div>
 
             {{-- Option 2: Custom Domain --}}
-            <div class="glass-strong rounded-3xl overflow-hidden border border-white/5 relative" data-reveal="pop" data-reveal-delay="150">
+            <div x-show="activePlan === 'custom'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="glass-strong rounded-3xl overflow-hidden border border-white/5 relative" style="display: none;" x-cloak>
                 <div class="p-6 sm:p-8">
                     <div class="mb-6">
                         <div class="flex items-center gap-2.5 mb-3">
@@ -185,6 +204,91 @@
                     </div>
 
                     <a href="{{ route('register', ['plan' => 'custom_domain']) }}" class="block w-full text-center text-base sm:text-lg font-bold py-3.5 sm:py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white transition-all duration-300 border border-white/10 hover:border-white/20">Get Started — £{{ number_format($pricing['custom_domain']['setup_fee'] / 100) }}</a>
+                </div>
+            </div>
+
+            {{-- Option 3: Custom Website Request --}}
+            <div x-show="activePlan === 'website'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="glass-strong rounded-3xl overflow-hidden border border-white/5 relative" style="display: none;" x-cloak>
+                <div class="p-6 sm:p-8">
+                    <div class="mb-6">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                            </div>
+                            <span class="text-xs font-semibold text-orange-400 uppercase tracking-widest">Fully Custom</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold mb-1.5">Custom Website</h2>
+                        <p class="text-sm text-gray-500 dark:text-white/40">Need something beyond a portfolio? Tell us what you want and we will build it.</p>
+                    </div>
+
+                    @if(session('success'))
+                        <div class="mb-6 p-4 glass rounded-xl bg-green-500/10 border-green-500/20 text-green-600 dark:text-green-400 text-sm flex items-center gap-2">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    <form action="{{ route('website-request.store') }}" method="POST" class="space-y-5" x-data="{ submitting: false }" @submit="submitting = true">
+                        @csrf
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="ws-name" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Your Name *</label>
+                                <input type="text" name="name" id="ws-name" required value="{{ old('name') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="John Smith">
+                                @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="ws-email" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Email Address *</label>
+                                <input type="email" name="email" id="ws-email" required value="{{ old('email') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="you@email.com">
+                                @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="ws-whatsapp" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">WhatsApp Number</label>
+                                <input type="text" name="whatsapp" id="ws-whatsapp" value="{{ old('whatsapp') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="+44 7XXX XXX XXX">
+                                @error('whatsapp') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="ws-telegram" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Telegram Handle</label>
+                                <input type="text" name="telegram" id="ws-telegram" value="{{ old('telegram') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="@username">
+                                @error('telegram') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+                        @error('contact') <p class="text-red-500 text-xs -mt-3">{{ $message }}</p> @enderror
+                        <p class="text-xs text-gray-400 dark:text-white/30 -mt-3">Please provide at least a WhatsApp or Telegram contact.</p>
+
+                        <div>
+                            <label for="ws-type" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">What kind of website do you need? *</label>
+                            <select name="website_type" id="ws-type" required class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500">
+                                <option value="">Select a type...</option>
+                                <option value="business" {{ old('website_type') === 'business' ? 'selected' : '' }}>Business Website</option>
+                                <option value="ecommerce" {{ old('website_type') === 'ecommerce' ? 'selected' : '' }}>E-Commerce / Online Store</option>
+                                <option value="portfolio" {{ old('website_type') === 'portfolio' ? 'selected' : '' }}>Portfolio</option>
+                                <option value="blog" {{ old('website_type') === 'blog' ? 'selected' : '' }}>Blog</option>
+                                <option value="landing_page" {{ old('website_type') === 'landing_page' ? 'selected' : '' }}>Landing Page</option>
+                                <option value="other" {{ old('website_type') === 'other' ? 'selected' : '' }}>Other</option>
+                            </select>
+                            @error('website_type') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="ws-description" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Tell us about your website *</label>
+                            <textarea name="description" id="ws-description" rows="5" required class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="Describe what you need — pages, features, style, anything that helps us understand your vision...">{{ old('description') }}</textarea>
+                            @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <button type="submit" :disabled="submitting" :class="submitting ? 'opacity-50 cursor-not-allowed' : ''" class="btn-primary w-full text-lg flex items-center justify-center gap-2">
+                            <span x-show="!submitting" class="flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                                Submit Request
+                            </span>
+                            <span x-show="submitting" class="inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                                Submitting...
+                            </span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

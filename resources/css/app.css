@@ -27,22 +27,22 @@
     --bg-primary: #fafafa;
     --bg-secondary: #ffffff;
     --bg-tertiary: #f5f5f4;
-    --text-primary: #000000;
-    --text-secondary: #000000;
-    --text-muted: #1a1a1a;
-    --border-subtle: rgba(0, 0, 0, 0.06);
-    --border-default: rgba(0, 0, 0, 0.12);
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(0, 0, 0, 0.08);
-    --glass-card-bg: rgba(255, 255, 255, 0.8);
-    --glass-card-border: rgba(0, 0, 0, 0.06);
-    --glass-strong-bg: rgba(255, 255, 255, 0.85);
-    --glass-strong-border: rgba(0, 0, 0, 0.1);
+    --text-primary: #0a0a0a;
+    --text-secondary: #1a1a1a;
+    --text-muted: #333333;
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --border-default: rgba(0, 0, 0, 0.15);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --glass-card-bg: rgba(255, 255, 255, 0.9);
+    --glass-card-border: rgba(0, 0, 0, 0.08);
+    --glass-strong-bg: rgba(255, 255, 255, 0.92);
+    --glass-strong-border: rgba(0, 0, 0, 0.12);
     --btn-secondary-bg: rgba(0, 0, 0, 0.05);
-    --btn-secondary-border: rgba(0, 0, 0, 0.1);
-    --btn-secondary-text: rgba(0, 0, 0, 0.75);
-    --input-bg: rgba(255, 255, 255, 0.8);
-    --input-border: rgba(0, 0, 0, 0.12);
+    --btn-secondary-border: rgba(0, 0, 0, 0.12);
+    --btn-secondary-text: #0a0a0a;
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --input-border: rgba(0, 0, 0, 0.15);
     --scrollbar-thumb: rgba(212, 74, 38, 0.4);
     --selection-bg: rgba(212, 74, 38, 0.3);
     --mesh-dot-1: rgba(212, 74, 38, 0.04);
@@ -78,6 +78,10 @@
 }
 
 @layer base {
+    h1, h2, h3, h4, h5, h6, .font-heading {
+        font-family: 'Outfit', sans-serif;
+    }
+
     * {
         scrollbar-width: thin;
         scrollbar-color: var(--scrollbar-thumb) transparent;
@@ -148,14 +152,29 @@
     }
 
     .glass-card:hover {
-        background: rgba(255, 255, 255, 0.04);
-        border-color: rgba(255, 255, 255, 0.12);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        background: rgba(0, 0, 0, 0.02);
+        border-color: rgba(212, 74, 38, 0.25);
+        box-shadow: 0 12px 40px rgba(212, 74, 38, 0.08);
+        transform: translateY(-4px);
     }
 
     .dark .glass-card:hover {
         background: rgba(251, 146, 60, 0.04);
-        border-color: rgba(251, 146, 60, 0.15);
+        border-color: rgba(251, 146, 60, 0.3);
+        box-shadow: 0 12px 40px rgba(251, 146, 60, 0.15);
+        transform: translateY(-4px);
+    }
+
+    .glass-strong:hover {
+        border-color: rgba(212, 74, 38, 0.3);
+        box-shadow: 0 12px 40px rgba(212, 74, 38, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .dark .glass-strong:hover {
+        border-color: rgba(251, 146, 60, 0.3);
+        box-shadow: 0 12px 40px rgba(251, 146, 60, 0.15);
+        transform: translateY(-2px);
     }
 
     .glass-input {
@@ -167,9 +186,9 @@
     }
 
     .glass-input:focus {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(251, 146, 60, 0.4);
-        box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.1);
+        background: rgba(0, 0, 0, 0.02);
+        border-color: rgba(212, 74, 38, 0.5);
+        box-shadow: 0 0 0 3px rgba(212, 74, 38, 0.12);
         outline: none;
     }
 
@@ -188,13 +207,32 @@
         font-weight: 500;
         font-size: 0.9rem;
         transition: all 0.3s ease;
-        border: none;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
         letter-spacing: 0;
+    }
+
+    .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transform: skewX(-20deg);
+        transition: 0.5s;
+    }
+
+    .btn-primary:hover::after {
+        left: 150%;
     }
 
     .btn-primary:hover {
         background: #b93618;
-        box-shadow: 0 4px 20px rgba(212, 74, 38, 0.35);
+        box-shadow: 0 8px 25px rgba(212, 74, 38, 0.35);
+        transform: translateY(-1px);
     }
 
     .btn-primary:active {
@@ -704,11 +742,16 @@
         position: relative;
         overflow: hidden;
         border-radius: 14px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(0, 0, 0, 0.1);
         cursor: pointer;
         transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         outline: none;
+    }
+
+    .dark .addon-card {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(255, 255, 255, 0.08);
     }
 
     .addon-card:focus-visible {
@@ -777,27 +820,40 @@
     .addon-details {
         width: 313px;
         padding: 0.85rem 0.85rem 0.75rem;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(0, 0, 0, 0.08);
         border-top: none;
         border-radius: 0 0 14px 14px;
         margin-top: -2px;
         backdrop-filter: blur(8px);
     }
 
+    .dark .addon-details {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+
     .addon-details-title {
         font-size: 0.78rem;
         font-weight: 700;
-        color: white;
+        color: #0a0a0a;
         letter-spacing: 0.02em;
         margin-bottom: 0.2rem;
     }
 
+    .dark .addon-details-title {
+        color: white;
+    }
+
     .addon-details-desc {
         font-size: 0.68rem;
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(0, 0, 0, 0.6);
         line-height: 1.45;
         margin-bottom: 0.5rem;
+    }
+
+    .dark .addon-details-desc {
+        color: rgba(255, 255, 255, 0.5);
     }
 
     .addon-details-footer {
@@ -814,9 +870,13 @@
 
     .addon-price-old {
         text-decoration: line-through;
-        color: rgba(255, 255, 255, 0.25);
+        color: rgba(0, 0, 0, 0.35);
         font-weight: 400;
         margin-right: 0.4rem;
+    }
+
+    .dark .addon-price-old {
+        color: rgba(255, 255, 255, 0.25);
     }
 
     .addon-badge-offer {
@@ -1050,7 +1110,9 @@
     }
 
     .announcement-track {
-        animation: announcementMarquee 40s linear infinite;
+        display: flex;
+        width: max-content;
+        animation: announcementMarquee 30s linear infinite;
         will-change: transform;
     }
 
@@ -1060,12 +1122,12 @@
 
     @media (max-width: 768px) {
         .announcement-track {
-            animation-duration: 60s;
+            animation-duration: 20s;
         }
     }
 
     @keyframes announcementMarquee {
         0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
+        100% { transform: translateX(-25%); }
     }
 }

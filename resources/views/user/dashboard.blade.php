@@ -3,12 +3,12 @@
 @section('page_title', 'Dashboard')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-4">
     {{-- Welcome Header --}}
-    <div class="glass-card p-6 sm:p-8 animate-scale-in">
+    <div class="glass-card p-5 sm:p-6 animate-scale-in">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-bold">Welcome, {{ auth()->user()->name }}</h1>
+                <h1 class="text-xl sm:text-2xl font-heading font-bold">Welcome, {{ auth()->user()->name }}</h1>
                 <p class="text-gray-500 dark:text-white/50 mt-1">
                     @if($profile && $profile->status === 'live')
                         Your portfolio is live. Share it with the world!
@@ -39,6 +39,23 @@
         </div>
     </div>
 
+    {{-- Dashboard Guide --}}
+    <div class="glass-card p-4 sm:p-5 animate-scale-in">
+        <x-user.guide title="Guide" id="dashboard">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <x-user.guide-panel title="Welcome to Your Dashboard" color="blue">
+                    This is your command center. See your portfolio status, next steps, and quick actions all in one place. Check back regularly for updates.
+                </x-user.guide-panel>
+                <x-user.guide-panel title="Your Progress" color="green">
+                    The progress tracker shows where you are in the 6-step setup process: Profile → Sections → Domain → Payment → Design → Live! Complete each step to get your portfolio online.
+                </x-user.guide-panel>
+            </div>
+            <x-user.guide-panel title="Quick Tip" color="gray">
+                <strong> New to NasHub?</strong> Start by creating your profile, then add your experience and skills. Once your profile is complete, choose a domain and submit your application. Our team will build your portfolio within 2-3 working days.
+            </x-user.guide-panel>
+        </x-user.guide>
+    </div>
+
     {{-- Next Step CTA Card --}}
     @php
         $nextStep = null;
@@ -65,7 +82,7 @@
 
     @if($nextStep)
     <div class="animate-slide-up">
-        <div class="glass-card p-5 sm:p-6 {{ isset($nextStep['urgent']) ? 'border-l-4 border-l-red-500' : (isset($nextStep['celebrate']) ? 'border-l-4 border-l-green-500' : (isset($nextStep['passive']) ? 'border-l-4 border-l-yellow-500' : 'border-l-4 border-l-orange-500')) }}">
+        <div class="glass-card p-4 sm:p-5 {{ isset($nextStep['urgent']) ? 'border-l-4 border-l-red-500' : (isset($nextStep['celebrate']) ? 'border-l-4 border-l-green-500' : (isset($nextStep['passive']) ? 'border-l-4 border-l-yellow-500' : 'border-l-4 border-l-orange-500')) }}">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-start gap-4 min-w-0">
                     <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0
@@ -129,7 +146,7 @@
     @endif
 
     {{-- Status Overview Cards --}}
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
         <div class="glass-card p-4 sm:p-5 animate-slide-up stagger-1">
             <div class="flex items-center gap-2 sm:gap-3">
                 <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center flex-shrink-0">
@@ -203,7 +220,7 @@
     </div>
 
     {{-- Refer & Earn --}}
-    <div class="glass-card p-5 sm:p-6 animate-slide-up" x-data="{ copiedCode: false, copiedLink: false }">
+    <div class="glass-card p-4 sm:p-5 animate-slide-up" x-data="{ copiedCode: false, copiedLink: false }">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center flex-shrink-0">
@@ -361,9 +378,9 @@
             </div>
             <div class="flex-1">
                 <h3 class="font-semibold text-purple-400">Revision Requested</h3>
-                <p class="text-sm text-purple-200/70 mt-1">The admin has asked you to make changes to your profile.</p>
+                <p class="text-sm text-purple-700 dark:text-purple-200/70 mt-1">The admin has asked you to make changes to your profile.</p>
                 @if($latestApplication->admin_notes)
-                <div class="mt-3 p-3 bg-purple-500/10 rounded-lg text-sm text-purple-200/80">
+                <div class="mt-3 p-3 bg-purple-500/10 rounded-lg text-sm text-purple-800 dark:text-purple-200/80">
                     <strong>Notes:</strong> {{ $latestApplication->admin_notes }}
                 </div>
                 @endif
@@ -381,9 +398,9 @@
             </div>
             <div class="flex-1">
                 <h3 class="font-semibold text-red-400">Application Rejected</h3>
-                <p class="text-sm text-red-200/70 mt-1">Your application was not approved. Review the notes and fix your profile.</p>
+                <p class="text-sm text-red-700 dark:text-red-200/70 mt-1">Your application was not approved. Review the notes and fix your profile.</p>
                 @if($latestApplication->admin_notes)
-                <div class="mt-3 p-3 bg-red-500/10 rounded-lg text-sm text-red-200/80">
+                <div class="mt-3 p-3 bg-red-500/10 rounded-lg text-sm text-red-800 dark:text-red-200/80">
                     <strong>Notes:</strong> {{ $latestApplication->admin_notes }}
                 </div>
                 @endif
@@ -394,7 +411,7 @@
     @endif
 
     @if($profile && in_array($profile->status, ['live', 'published']))
-    <div class="glass bg-green-500/10 border border-green-500/20 p-5 sm:p-6 rounded-2xl" x-data="{
+    <div class="glass bg-green-500/10 border border-green-500/20 p-4 sm:p-5 rounded-2xl" x-data="{
         copied: false,
         shareUrl: '{{ $profile->portfolio_url }}',
         init() {
@@ -436,11 +453,11 @@
             </div>
             <div class="flex-1 min-w-0">
                 <h3 class="text-base sm:text-lg font-bold text-green-400">Your Portfolio is Live! 🎉</h3>
-                <p class="text-sm text-green-200/70 mt-1">Share your portfolio link with employers, clients, and on social media.</p>
+                <p class="text-sm text-green-700 dark:text-green-200/70 mt-1">Share your portfolio link with employers, clients, and on social media.</p>
                 <div class="mt-4 flex flex-col sm:flex-row gap-3">
                     <div class="flex-1 flex items-center gap-2 glass rounded-xl px-3 sm:px-4 py-3 min-w-0">
                         <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                        <span class="text-sm font-medium text-green-300 truncate">{{ $profile->portfolio_url }}</span>
+                        <span class="text-sm font-medium text-green-700 dark:text-green-300 truncate">{{ $profile->portfolio_url }}</span>
                     </div>
                     <button @click="navigator.clipboard.writeText(shareUrl); copied = true; setTimeout(() => copied = false, 2000);" class="btn-primary text-sm px-5 py-3 whitespace-nowrap bg-green-500 hover:bg-green-600 flex items-center gap-2 flex-shrink-0 justify-center">
                         <svg x-show="!copied" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -449,7 +466,7 @@
                     </button>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 mt-3">
-                    <span class="text-xs text-green-300/60 mr-1">Share on:</span>
+                    <span class="text-xs text-green-700/60 dark:text-green-300/60 mr-1">Share on:</span>
                     <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($profile->portfolio_url) }}" target="_blank" rel="noopener noreferrer" class="p-2 sm:p-2.5 rounded-lg bg-green-500/10 hover:bg-green-500/20 transition text-green-400" title="Share on LinkedIn">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                     </a>
@@ -479,7 +496,7 @@
             </div>
             <div class="flex-1">
                 <h3 class="font-semibold text-yellow-400">Under Review</h3>
-                <p class="text-sm text-yellow-200/70 mt-1">Our team is building your portfolio. This usually takes 2 to 3 working days.</p>
+                <p class="text-sm text-yellow-700 dark:text-yellow-200/70 mt-1">Our team is building your portfolio. This usually takes 2 to 3 working days.</p>
             </div>
         </div>
     </div>
@@ -488,7 +505,7 @@
     {{-- Main Content Grid --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Left Column: Progress Tracker --}}
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-4">
             <div class="glass-card p-6">
                 <h2 class="text-lg font-semibold mb-5">Your Progress</h2>
                 <div class="space-y-4">
@@ -547,7 +564,7 @@
         </div>
 
         {{-- Right Column: Quick Actions & Recent Payments --}}
-        <div class="space-y-6">
+        <div class="space-y-4">
             <div class="glass-card p-5">
                 <h2 class="text-lg font-semibold mb-4">Quick Actions</h2>
                 <div class="space-y-3">

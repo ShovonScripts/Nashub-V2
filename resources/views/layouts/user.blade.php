@@ -16,6 +16,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard - ' . config('app.name'))</title>
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <script nonce="{{ $cspNonce ?? '' }}">
         if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -23,7 +29,7 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-mesh text-[var(--text-primary)] antialiased min-h-[100dvh] overflow-x-hidden transition-colors duration-300">
+<body class="bg-mesh text-[var(--text-primary)] antialiased min-h-[100dvh] overflow-x-hidden transition-colors duration-300 font-sans">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-orange-500 focus:text-white focus:rounded-lg focus:outline-none">Skip to main content</a>
 
     @if(!empty($announcement_text) && ($announcement_enabled ?? false))
@@ -31,19 +37,23 @@
         <div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.08)_50%,transparent_100%)] pointer-events-none"></div>
         <div class="absolute inset-y-0 left-0 w-8 sm:w-12 bg-gradient-to-r from-orange-600 to-transparent z-10 pointer-events-none"></div>
         <div class="absolute inset-y-0 right-0 w-8 sm:w-12 bg-gradient-to-l from-orange-600 to-transparent z-10 pointer-events-none"></div>
-        <div class="relative h-full flex items-center overflow-hidden">
-            <div class="announcement-scroll whitespace-nowrap flex items-center h-full px-4 flex-shrink-0">
-                <span class="inline-flex items-center gap-2.5 text-white text-sm font-medium tracking-wide px-4">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
-                    <span>{{ $announcement_text }}</span>
-                </span>
-            </div>
-            <div class="announcement-scroll announcement-scroll-second whitespace-nowrap flex items-center h-full px-4 flex-shrink-0" aria-hidden="true">
-                <span class="inline-flex items-center gap-2.5 text-white text-sm font-medium tracking-wide px-4">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
-                    <span>{{ $announcement_text }}</span>
-                </span>
-            </div>
+        <div class="announcement-track flex items-center h-full" style="width: max-content;">
+            <span class="inline-flex items-center gap-2.5 text-white text-sm font-medium tracking-wide px-8 whitespace-nowrap">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                <span>{{ $announcement_text }}</span>
+            </span>
+            <span class="inline-flex items-center gap-2.5 text-white text-sm font-medium tracking-wide px-8 whitespace-nowrap" aria-hidden="true">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                <span>{{ $announcement_text }}</span>
+            </span>
+            <span class="inline-flex items-center gap-2.5 text-white text-sm font-medium tracking-wide px-8 whitespace-nowrap" aria-hidden="true">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                <span>{{ $announcement_text }}</span>
+            </span>
+            <span class="inline-flex items-center gap-2.5 text-white text-sm font-medium tracking-wide px-8 whitespace-nowrap" aria-hidden="true">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                <span>{{ $announcement_text }}</span>
+            </span>
         </div>
     </div>
     @endif
@@ -56,10 +66,10 @@
     </div>
 
     {{-- Mobile sidebar overlay --}}
-    <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity ease-linear duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-black/50 z-40 lg:hidden" @click="sidebarOpen = false" x-cloak></div>
+    <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity ease-linear duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed left-0 right-0 bottom-0 bg-black/50 z-40 lg:hidden" style="top: {{ (!empty($announcement_text) && ($announcement_enabled ?? false)) ? '40px' : '0px' }}" @click="sidebarOpen = false" x-cloak></div>
 
     {{-- Mobile sidebar drawer --}}
-    <div x-show="sidebarOpen" x-transition:enter="transition-transform ease-out duration-300" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition-transform ease-in duration-300" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="fixed inset-y-0 left-0 w-72 glass-strong border-r border-black/5 dark:border-white/5 z-50 lg:hidden flex flex-col" x-cloak>
+    <div x-show="sidebarOpen" x-transition:enter="transition-transform ease-out duration-300" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition-transform ease-in duration-300" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="fixed left-0 bottom-0 w-72 glass-strong border-r border-black/5 dark:border-white/5 z-50 lg:hidden flex flex-col" style="top: {{ (!empty($announcement_text) && ($announcement_enabled ?? false)) ? '40px' : '0px' }}" x-cloak>
         <div class="p-6 border-b border-black/5 dark:border-white/5">
             <div class="flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group">
@@ -72,7 +82,7 @@
                     </div>
                 </a>
                 <button @click="sidebarOpen = false" class="p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
         </div>
@@ -81,52 +91,55 @@
 
             {{-- Overview --}}
             <p class="px-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Overview</p>
-            <a href="{{ route('user.dashboard') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.dashboard') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 18v-6a2 2 0 012-2h10a2 2 0 012 2v6m-9 4h6"></path></svg>
+            <a href="{{ route('user.dashboard') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.dashboard') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 18v-6a2 2 0 012-2h10a2 2 0 012 2v6m-9 4h6"></path></svg>
                 Dashboard
             </a>
 
             {{-- Portfolio --}}
             <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Portfolio</p>
-            <a href="{{ route('user.profile.edit') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.profile.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <a href="{{ route('user.profile.edit') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.profile.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 My Profile
             </a>
-            <a href="{{ route('user.media.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.media.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <a href="{{ route('user.media.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.media.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                 Media Library
             </a>
 
             {{-- Domain & Billing --}}
             <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Domain &amp; Billing</p>
-            <a href="{{ route('user.packages.choose') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.packages.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+            <a href="{{ route('user.packages.choose') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.packages.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
                 Domain &amp; Pricing
             </a>
-            <a href="{{ route('user.payments.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.payments.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+            <a href="{{ route('user.payments.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.payments.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                 Payments
             </a>
 
             {{-- Features --}}
             <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Features</p>
-            <a href="{{ route('user.addons.index') }}" @click="sidebarOpen = false" class="relative flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.addons.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            <a href="{{ route('user.addons.index') }}" @click="sidebarOpen = false" class="relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.addons.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                 Add-ons
             </a>
-            <a href="{{ route('user.business-card') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.business-card') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0l-2 2m2-2l2 2m-2-2v8m-6-5h.01M16 11h.01M16 14h.01"></path></svg>
+            <a href="{{ route('user.business-card') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.business-card') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0l-2 2m2-2l2 2m-2-2v8m-6-5h.01M16 11h.01M16 14h.01"></path></svg>
                 Business Card
             </a>
 
             {{-- Support --}}
             <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Support</p>
-            <a href="{{ route('user.applications.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.applications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <a href="{{ route('user.applications.index') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.applications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 Applications
+                @if(isset($userPendingApplicationCount) && $userPendingApplicationCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $userPendingApplicationCount }}</span>
+                @endif
             </a>
-            <a href="{{ route('user.update-requests.index') }}" @click="sidebarOpen = false" class="relative flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.update-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            <a href="{{ route('user.update-requests.index') }}" @click="sidebarOpen = false" class="relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.update-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                 Update Requests
                 @if(isset($pendingUpdateCount) && $pendingUpdateCount > 0)
                 <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $pendingUpdateCount }}</span>
@@ -136,15 +149,31 @@
             {{-- Support Tickets --}}
             <a href="{{ route('user.support-tokens.index') }}"
             @click="sidebarOpen = false"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.support-tokens.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.support-tokens.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
 
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                         d="M8 10h8M8 14h5M9 3h6a2 2 0 012 2v1h1a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h1V5a2 2 0 012-2z"/>
                 </svg>
 
                 Support Tickets
+                @if(isset($userOpenTicketCount) && $userOpenTicketCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $userOpenTicketCount }}</span>
+                @endif
             </a>
+
+                {{-- Help Center --}}
+                <a href="{{ route('user.help') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.help') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Help Center
+                </a>
+
+                {{-- Account --}}
+                <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Account</p>
+                <a href="{{ route('user.account.change-password') }}" @click="sidebarOpen = false" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.account.change-password') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    Change Password
+                </a>
         </nav>
 
         <div class="p-4 border-t border-black/5 dark:border-white/5">
@@ -160,9 +189,9 @@
         </div>
     </div>
 
-    <div class="min-h-[100dvh] flex relative z-10" :style="`margin-top: {{ (!empty($announcement_text) && ($announcement_enabled ?? false)) ? '40px' : '0px' }}`">
+    <div class="min-h-[100dvh] flex relative z-10" style="margin-top: {{ (!empty($announcement_text) && ($announcement_enabled ?? false)) ? '40px' : '0px' }}">
         {{-- Desktop sidebar --}}
-        <aside class="w-72 glass border-r border-black/5 dark:border-white/5 fixed h-[100dvh] hidden lg:flex flex-col">
+        <aside class="w-72 glass border-r border-black/5 dark:border-white/5 fixed inset-y-0 left-0 hidden lg:flex flex-col" style="top: {{ (!empty($announcement_text) && ($announcement_enabled ?? false)) ? '40px' : '0px' }}">
             <div class="p-6 border-b border-black/5 dark:border-white/5">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group">
                     <div class="w-9 h-9 bg-orange-500 flex items-center justify-center">
@@ -179,52 +208,55 @@
 
                 {{-- Overview --}}
                 <p class="px-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Overview</p>
-                <a href="{{ route('user.dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.dashboard') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 18v-6a2 2 0 012-2h10a2 2 0 012 2v6m-9 4h6"></path></svg>
+                <a href="{{ route('user.dashboard') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.dashboard') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 18v-6a2 2 0 012-2h10a2 2 0 012 2v6m-9 4h6"></path></svg>
                     Dashboard
                 </a>
 
                 {{-- Portfolio --}}
                 <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Portfolio</p>
-                <a href="{{ route('user.profile.edit') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.profile.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                <a href="{{ route('user.profile.edit') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.profile.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                     My Profile
                 </a>
-                <a href="{{ route('user.media.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.media.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <a href="{{ route('user.media.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.media.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                     Media Library
                 </a>
 
                 {{-- Domain & Billing --}}
                 <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Domain &amp; Billing</p>
-                <a href="{{ route('user.packages.choose') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.packages.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                <a href="{{ route('user.packages.choose') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.packages.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
                     Domain &amp; Pricing
                 </a>
-                <a href="{{ route('user.payments.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.payments.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                <a href="{{ route('user.payments.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.payments.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                     Payments
                 </a>
 
                 {{-- Features --}}
                 <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Features</p>
-                <a href="{{ route('user.addons.index') }}" class="relative flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.addons.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                <a href="{{ route('user.addons.index') }}" class="relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.addons.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                     Add-ons
                 </a>
-                <a href="{{ route('user.business-card') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.business-card') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0l-2 2m2-2l2 2m-2-2v8m-6-5h.01M16 11h.01M16 14h.01"></path></svg>
+                <a href="{{ route('user.business-card') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.business-card') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0l-2 2m2-2l2 2m-2-2v8m-6-5h.01M16 11h.01M16 14h.01"></path></svg>
                     Business Card
                 </a>
 
                 {{-- Support --}}
                 <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Support</p>
-                <a href="{{ route('user.applications.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.applications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <a href="{{ route('user.applications.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.applications.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     Applications
+                    @if(isset($userPendingApplicationCount) && $userPendingApplicationCount > 0)
+                    <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $userPendingApplicationCount }}</span>
+                    @endif
                 </a>
-                <a href="{{ route('user.update-requests.index') }}" class="relative flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.update-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                <a href="{{ route('user.update-requests.index') }}" class="relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.update-requests.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                     Update Requests
                     @if(isset($pendingUpdateCount) && $pendingUpdateCount > 0)
                     <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $pendingUpdateCount }}</span>
@@ -233,15 +265,31 @@
 
                 {{-- Support Tickets --}}
                 <a href="{{ route('user.support-tokens.index') }}"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.support-tokens.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+            class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.support-tokens.*') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
 
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                         d="M8 10h8M8 14h5M9 3h6a2 2 0 012 2v1h1a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h1V5a2 2 0 012-2z"/>
                 </svg>
 
                 Support Tickets
+                @if(isset($userOpenTicketCount) && $userOpenTicketCount > 0)
+                <span class="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-400">{{ $userOpenTicketCount }}</span>
+                @endif
             </a>
+
+                {{-- Help Center --}}
+                <a href="{{ route('user.help') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.help') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Help Center
+                </a>
+
+                {{-- Account --}}
+                <p class="px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400 dark:text-white/20">Account</p>
+                <a href="{{ route('user.account.change-password') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm sm:text-[13px] text-gray-600 dark:text-white/50 hover:text-orange-500 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 {{ request()->routeIs('user.account.change-password') ? 'bg-orange-500/10 text-orange-500 border border-orange-500/20' : '' }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    Change Password
+                </a>
             </nav>
 
             <div class="p-4 border-t border-black/5 dark:border-white/5">
@@ -261,12 +309,12 @@
                             <svg x-show="dark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                         </button>
                         <a href="{{ route('home') }}" class="p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-400 dark:text-white/40 hover:text-orange-500" title="View Site">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                         </a>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="p-3 rounded-xl hover:bg-orange-500/5 transition text-gray-400 dark:text-white/40 hover:text-orange-500" title="Logout">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                             </button>
                         </form>
                     </div>
@@ -274,20 +322,21 @@
             </div>
         </aside>
 
-        <div class="flex-1 lg:ml-72 max-w-full overflow-x-hidden">
-            <header class="bg-white/70 dark:bg-transparent border-b border-black/5 dark:border-white/5 px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex justify-between items-center sticky z-30 backdrop-blur-xl gap-2" :style="`top: {{ (!empty($announcement_text) && ($announcement_enabled ?? false)) ? '40px' : '0px' }}`">
+        <div class="flex-1 lg:ml-72 max-w-full">
+            <header class="bg-white/70 dark:bg-black/60 border border-black/5 dark:border-white/5 shadow-lg shadow-black/5 dark:shadow-white/5 px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl flex justify-between items-center sticky z-30 backdrop-blur-xl gap-2 mx-3 sm:mx-6 lg:mx-8 mt-4 mb-4 sm:mb-6" style="top: {{ (!empty($announcement_text) && ($announcement_enabled ?? false)) ? '56px' : '16px' }}">
                 <div class="flex items-center gap-2 min-w-0">
                     <button @click="sidebarOpen = true" class="lg:hidden p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-600 dark:text-white/60 flex-shrink-0" title="Open menu">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
-                    <h1 class="text-base sm:text-xl font-semibold text-gray-800 dark:text-white/90 truncate">@yield('page_title', 'Dashboard')</h1>
+                    <h1 class="text-base sm:text-xl font-bold text-gray-800 dark:text-white/90 truncate font-heading">@yield('page_title', 'Dashboard')</h1>
                 </div>
                 <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
                     {{-- Notification Bell --}}
                     <a href="{{ route('user.applications.index') }}" class="relative p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-400 dark:text-white/40 hover:text-orange-500" title="Notifications">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-                        @if(isset($pendingUpdateCount) && $pendingUpdateCount > 0)
-                        <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-orange-500 text-[9px] font-bold text-white flex items-center justify-center">{{ $pendingUpdateCount > 9 ? '9+' : $pendingUpdateCount }}</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                        @php $totalUserNotifications = ($pendingUpdateCount ?? 0) + ($userOpenTicketCount ?? 0) + ($userPendingApplicationCount ?? 0); @endphp
+                        @if($totalUserNotifications > 0)
+                        <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-orange-500 text-[9px] font-bold text-white flex items-center justify-center">{{ $totalUserNotifications > 9 ? '9+' : $totalUserNotifications }}</span>
                         @endif
                     </a>
                     <button @click="dark = !dark" class="hidden sm:flex p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition text-gray-400 dark:text-white/40" title="Toggle theme">
@@ -305,7 +354,7 @@
                 </div>
             </header>
 
-            <main id="main-content" class="p-3 sm:p-6 lg:p-8">
+            <main id="main-content" class="p-3 sm:p-6 lg:p-8 overflow-x-hidden">
                 @php
                     $profile = $profile ?? auth()->user()->profile;
                     $latestApp = auth()->user()->applications()->latest()->first();

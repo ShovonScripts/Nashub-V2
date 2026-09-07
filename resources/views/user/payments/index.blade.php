@@ -9,8 +9,8 @@
     <div class="flex items-center justify-between gap-2">
         <h1 class="text-lg sm:text-2xl font-bold truncate">Payments & Billing</h1>
         <button @click="payShowGuide = !payShowGuide" class="btn-secondary text-sm px-4 py-2 whitespace-nowrap flex items-center gap-2 group flex-shrink-0">
-            <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-            Guidance
+            <svg class="w-4 h-4 group-hover:scale-110 transition-transform" :class="payShowGuide ? 'rotate-45' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+            How It Works
         </button>
     </div>
 
@@ -44,6 +44,13 @@
                         <li>All payments are processed securely through Stripe</li>
                     </ul>
                 </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-gray-500/5 border border-gray-500/10">
+                <p class="font-semibold text-gray-400 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    Payment Tips
+                </p>
+                <p class="text-gray-600 dark:text-white/60 mt-2">• Keep a copy of your invoice number for your records<br>• Set a reminder for when your 3-month free hosting expires<br>• Your portfolio stays live as long as your subscription is active<br>• Contact support if you need to change your billing details</p>
             </div>
         </div>
     </div>
@@ -252,7 +259,7 @@
                 </thead>
                 <tbody>
                     @foreach($payments as $payment)
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                    <tr class="border-b border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5 transition">
                         <td class="p-4 sm:px-6">
                             @if($payment->invoice_number)
                             <span class="font-mono text-sm text-orange-400">{{ $payment->invoice_number }}</span>

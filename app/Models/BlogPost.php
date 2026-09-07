@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\BlogPostFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -64,6 +65,29 @@ class BlogPost extends Model
         static::creating(function ($post) {
             if (is_null($post->slug)) {
                 $post->slug = Str::slug($post->title);
+            }
+        });
+
+        // Auto-delete images owned by this post when it is removed.
+        static::deleting(function (BlogPost $post) {
+            foreach ([$post->featured_image, $post->og_image] as $path) {
+                if ($path && Storage::disk('public')->exists($path)) {
+                    Storage::disk('public')->delete($path);
+                }
+            }
+
+            if ($post->content && preg_match_all('#(?:/storage/)?(blog/images/[A-Za-z0-9_./-]+)#', $post->content, $matches)) {
+                foreach (array_unique($matches[1]) as $inline) {
+                    // Keep the file if any other post still references it
+                    // (editor images can be copy/pasted between posts).
+                    $stillReferenced = static::whereKeyNot($post->getKey())
+                        ->where('content', 'like', '%'.$inline.'%')
+                        ->exists();
+
+                    if (! $stillReferenced && Storage::disk('public')->exists($inline)) {
+                        Storage::disk('public')->delete($inline);
+                    }
+                }
             }
         });
     }

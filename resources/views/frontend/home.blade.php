@@ -44,9 +44,12 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
     </div>
 
     <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-8 sm:gap-16 lg:gap-20 items-center">
-            <div class="max-w-xl">
-                <h1 class="text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 tracking-tight text-gray-800 dark:text-white leading-[1.15] sm:leading-[1.05] text-center sm:text-left animate-slide-up stagger-1" style="opacity: 0;">
+        <div class="grid lg:grid-cols-2 gap-8 sm:gap-14 lg:gap-20 items-center">
+            <div class="max-w-xl relative">
+                {{-- Text Background Glow --}}
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-white/40 dark:bg-orange-500/10 rounded-[100%] blur-3xl pointer-events-none -z-10"></div>
+                
+                <h1 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 tracking-tight text-gray-800 dark:text-white leading-[1.15] sm:leading-[1.05] text-center sm:text-left animate-slide-up stagger-1 relative z-10 font-heading" style="opacity: 0;">
                     {{ $c['hero_title_line1'] ?? 'Your Portfolio,' }}<br>
                     <span class="text-gradient inline-block animate-gradient-shift">{{ $c['hero_title_highlight'] ?? 'Built For You' }}</span>
                 </h1>
@@ -217,12 +220,49 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
     </div>
 </section>
 
+{{-- Overview Video --}}
+@if(!empty($siteSettings['overview_video_enabled']) && !empty($siteSettings['overview_video_url']))
+@php
+    $ovUrl = $siteSettings['overview_video_url'];
+    $ovVideoId = null;
+    if (preg_match('/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $ovUrl, $ovMatch)) {
+        $ovVideoId = $ovMatch[1];
+    }
+@endphp
+@if($ovVideoId)
+<section class="py-8 sm:py-14 relative overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/4 rounded-full blur-[150px]"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="text-center mb-8 sm:mb-12 animate-slide-up" style="opacity: 0;">
+            <p class="text-orange-400 text-sm font-medium uppercase tracking-widest mb-3">{{ $siteSettings['overview_video_eyebrow'] ?? 'See It In Action' }}</p>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">{{ $siteSettings['overview_video_heading_part1'] ?? 'How NasHub' }} <span class="text-gradient">{{ $siteSettings['overview_video_heading_part2'] ?? 'Works For You' }}</span></h2>
+            <p class="text-base sm:text-xl text-gray-500 dark:text-white/40 mt-3 sm:mt-4 max-w-2xl mx-auto">{{ $siteSettings['overview_video_description'] ?? 'Watch how easy it is to get your own professional portfolio website — no coding required' }}</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto animate-scale-in" style="opacity: 0;">
+            <div class="relative pb-[56.25%] rounded-2xl overflow-hidden border border-white/5 shadow-2xl shadow-orange-500/5">
+                <iframe class="absolute inset-0 w-full h-full"
+                    src="https://www.youtube.com/embed/{{ $ovVideoId }}"
+                    loading="lazy"
+                    allowfullscreen
+                    title="NasHub Overview">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+@endif
+
 {{-- Branding Marquee --}}
 @php
 // $brandingImages is now passed from HomeController
 @endphp
 @if(!empty($brandingImages) && count($brandingImages) >= 2)
-<section class="py-12 sm:py-20 relative overflow-hidden">
+<section class="py-8 sm:py-14 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-orange-500/4 rounded-full blur-[120px] animate-float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-amber-500/3 rounded-full blur-[100px] animate-float-delay"></div>
@@ -272,7 +312,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 @endif
 
 {{-- Problem Statement --}}
-<section id="problem" data-reveal="pan-up" class="py-16 sm:py-32 relative overflow-hidden">
+<section id="problem" data-reveal="pan-up" class="py-10 sm:py-20 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[140px] animate-float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-600/4 rounded-full blur-[120px] animate-float-delay"></div>
@@ -317,7 +357,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 </section>
 
 {{-- How It Works (Brief) --}}
-<section id="how-it-works" data-reveal="pan-up" class="py-16 sm:py-32 relative overflow-hidden">
+<section id="how-it-works" data-reveal="pan-up" class="py-10 sm:py-20 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[140px] animate-float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-600/4 rounded-full blur-[120px] animate-float-delay"></div>
@@ -377,7 +417,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 </section>
 
 {{-- Pricing Preview --}}
-<section id="pricing" data-reveal="pan-up" class="py-16 sm:py-32 relative overflow-hidden">
+<section id="pricing" data-reveal="pan-up" class="py-10 sm:py-20 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[140px] animate-float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-600/4 rounded-full blur-[120px] animate-float-delay"></div>
@@ -434,9 +474,28 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
         </div>
         @endif
 
-        <div class="max-w-5xl mx-auto mb-10 sm:mb-16">
+        <div class="max-w-4xl mx-auto mb-10 sm:mb-16" x-data="{ activePlan: 'subdomain' }">
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex bg-white/5 border border-white/10 p-1.5 rounded-full relative w-full max-w-sm sm:max-w-2xl">
+                    <button @click="activePlan = 'subdomain'" 
+                        :class="activePlan === 'subdomain' ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/20' : 'text-gray-400 dark:text-white/60 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'" 
+                        class="flex-1 relative px-4 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-full transition-all duration-300 text-center">
+                        NasHub Subdomain
+                    </button>
+                    <button @click="activePlan = 'custom'" 
+                        :class="activePlan === 'custom' ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/20' : 'text-gray-400 dark:text-white/60 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'" 
+                        class="flex-1 relative px-4 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-full transition-all duration-300 text-center">
+                        Custom Domain
+                    </button>
+                    <button @click="activePlan = 'website'" 
+                        :class="activePlan === 'website' ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/20' : 'text-gray-400 dark:text-white/60 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5'" 
+                        class="flex-1 relative px-4 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base font-bold rounded-full transition-all duration-300 text-center">
+                        Custom Website
+                    </button>
+                </div>
+            </div>
             {{-- Hero: NasHub Subdomain --}}
-            <div class="glass-strong rounded-3xl overflow-hidden border-2 border-orange-500/30 bg-orange-500/5 relative mb-5 sm:mb-8" data-reveal="pan-up" data-reveal-delay="150">
+            <div x-show="activePlan === 'subdomain'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="glass-strong rounded-3xl overflow-hidden border-2 border-orange-500/30 bg-orange-500/5 relative mb-5 sm:mb-8" data-reveal="pan-up" data-reveal-delay="150">
                 <div class="absolute top-0 right-0 px-4 sm:px-6 py-1.5 sm:py-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs sm:text-sm font-bold rounded-bl-2xl shadow-lg shadow-orange-500/20">BEST VALUE</div>
                 <div class="p-6 sm:p-10">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8">
@@ -519,7 +578,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
             </div>
 
             {{-- Upgrade: Custom Domain --}}
-            <div class="glass-strong rounded-2xl overflow-hidden border border-white/5 hover:border-orange-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/5" data-reveal="pan-up" data-reveal-delay="300">
+            <div x-show="activePlan === 'custom'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="glass-strong rounded-2xl overflow-hidden border border-white/5 hover:border-orange-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/5" style="display: none;" x-cloak>
                 <div class="p-6 sm:p-8">
                     <div class="flex items-start gap-4 mb-6">
                         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-orange-500/15 to-orange-500/5 border border-orange-500/20 flex items-center justify-center flex-shrink-0">
@@ -570,6 +629,91 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                         </svg>
                     </a>
+                </div>
+            </div>
+
+            {{-- Custom Website Request --}}
+            <div x-show="activePlan === 'website'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="glass-strong rounded-3xl overflow-hidden border border-white/5 relative" style="display: none;" x-cloak>
+                <div class="p-6 sm:p-8">
+                    <div class="mb-6">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-500/20 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                            </div>
+                            <span class="text-xs font-semibold text-orange-400 uppercase tracking-widest">Fully Custom</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold mb-1.5">Custom Website</h2>
+                        <p class="text-sm text-gray-500 dark:text-white/40">Need something beyond a portfolio? Tell us what you want and we will build it.</p>
+                    </div>
+
+                    @if(session('success'))
+                        <div class="mb-6 p-4 glass rounded-xl bg-green-500/10 border-green-500/20 text-green-600 dark:text-green-400 text-sm flex items-center gap-2">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    <form action="{{ route('website-request.store') }}" method="POST" class="space-y-5" x-data="{ submitting: false }" @submit="submitting = true">
+                        @csrf
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="ws-home-name" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Your Name *</label>
+                                <input type="text" name="name" id="ws-home-name" required value="{{ old('name') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="John Smith">
+                                @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="ws-home-email" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Email Address *</label>
+                                <input type="email" name="email" id="ws-home-email" required value="{{ old('email') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="you@email.com">
+                                @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="ws-home-whatsapp" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">WhatsApp Number</label>
+                                <input type="text" name="whatsapp" id="ws-home-whatsapp" value="{{ old('whatsapp') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="+44 7XXX XXX XXX">
+                                @error('whatsapp') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="ws-home-telegram" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Telegram Handle</label>
+                                <input type="text" name="telegram" id="ws-home-telegram" value="{{ old('telegram') }}" class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="@username">
+                                @error('telegram') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+                        @error('contact') <p class="text-red-500 text-xs -mt-3">{{ $message }}</p> @enderror
+                        <p class="text-xs text-gray-400 dark:text-white/30 -mt-3">Please provide at least a WhatsApp or Telegram contact.</p>
+
+                        <div>
+                            <label for="ws-home-type" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">What kind of website do you need? *</label>
+                            <select name="website_type" id="ws-home-type" required class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500">
+                                <option value="">Select a type...</option>
+                                <option value="business" {{ old('website_type') === 'business' ? 'selected' : '' }}>Business Website</option>
+                                <option value="ecommerce" {{ old('website_type') === 'ecommerce' ? 'selected' : '' }}>E-Commerce / Online Store</option>
+                                <option value="portfolio" {{ old('website_type') === 'portfolio' ? 'selected' : '' }}>Portfolio</option>
+                                <option value="blog" {{ old('website_type') === 'blog' ? 'selected' : '' }}>Blog</option>
+                                <option value="landing_page" {{ old('website_type') === 'landing_page' ? 'selected' : '' }}>Landing Page</option>
+                                <option value="other" {{ old('website_type') === 'other' ? 'selected' : '' }}>Other</option>
+                            </select>
+                            @error('website_type') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="ws-home-description" class="block text-sm font-medium text-gray-600 dark:text-white/60 mb-2">Tell us about your website *</label>
+                            <textarea name="description" id="ws-home-description" rows="5" required class="w-full px-4 py-3 glass-input text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-white/30" placeholder="Describe what you need — pages, features, style, anything that helps us understand your vision...">{{ old('description') }}</textarea>
+                            @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+
+                        <button type="submit" :disabled="submitting" :class="submitting ? 'opacity-50 cursor-not-allowed' : ''" class="btn-primary w-full text-lg flex items-center justify-center gap-2">
+                            <span x-show="!submitting" class="flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                                Submit Request
+                            </span>
+                            <span x-show="submitting" class="inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                                Submitting...
+                            </span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -652,7 +796,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 
 {{-- Featured Showcase --}}
 @if(isset($featuredProfiles) && $featuredProfiles->count() > 0)
-<section data-reveal="pan-up" class="py-16 sm:py-32 relative overflow-hidden">
+<section data-reveal="pan-up" class="py-10 sm:py-20 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[140px] animate-float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-600/4 rounded-full blur-[120px] animate-float-delay"></div>
@@ -709,7 +853,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 @endif
 
 {{-- Resume CTA --}}
-<section id="resume" data-reveal="pan-up" class="py-16 sm:py-32 relative overflow-hidden">
+<section id="resume" data-reveal="pan-up" class="py-10 sm:py-20 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-gradient-to-br from-orange-500/10 to-amber-500/5 rounded-full blur-[160px] animate-pulse-glow"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[120px] animate-drift"></div>
@@ -800,7 +944,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 
 {{-- Testimonials Marquee --}}
 @if(isset($testimonials) && $testimonials->count() > 0)
-<section id="testimonials" data-reveal="pan-up" class="py-16 sm:py-32 relative overflow-hidden">
+<section id="testimonials" data-reveal="pan-up" class="py-10 sm:py-20 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[140px] animate-float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-600/4 rounded-full blur-[120px] animate-float-delay"></div>
@@ -867,7 +1011,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 
 {{-- Blog Section --}}
 @if(isset($blogPosts) && $blogPosts->count() > 0)
-<section class="py-16 sm:py-32 relative overflow-hidden">
+<section class="py-10 sm:py-20 relative overflow-hidden">
     <div class="absolute inset-0 z-0">
         <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[140px] animate-float"></div>
         <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-orange-600/4 rounded-full blur-[120px] animate-float-delay"></div>
@@ -930,7 +1074,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 @endif
 
 {{-- Nas Digital Studio Promotion --}}
-<section class="py-16 sm:py-24 relative overflow-hidden">
+<section class="py-10 sm:py-16 relative overflow-hidden">
     <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-[0.95fr_1.05fr] gap-8 lg:gap-12 items-stretch">
@@ -1038,7 +1182,7 @@ $hasHeroImage = !empty($heroLight) || !empty($heroDark);
 
 
 {{-- Final CTA --}}
-<section id="cta" data-reveal="pan-up" class="py-16 sm:py-32 relative overflow-hidden">
+<section id="cta" data-reveal="pan-up" class="py-10 sm:py-20 relative overflow-hidden">
 
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-800 dark:text-white mb-3 sm:mb-4" data-reveal="fade" data-reveal-delay="100">{{ $c['cta_title'] ?? 'Let us build your portfolio — while you focus on your career' }}</h2>

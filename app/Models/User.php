@@ -69,6 +69,16 @@ class User extends Authenticatable implements MustVerifyEmail
         $this->notify(new VerifyEmailNotification($otp));
     }
 
+    public function sendPasswordResetNotification($token)
+    {
+        $url = route('password.reset', [
+            'token' => $token,
+            'email' => $this->email,
+        ], false);
+
+        $this->notify(new \App\Notifications\PasswordResetNotification($url));
+    }
+
     public function profile()
     {
         return $this->hasOne(Profile::class);

@@ -23,6 +23,30 @@
         </div>
     </div>
 
+    {{-- Business Card Guide --}}
+    <div class="glass-card p-5 sm:p-6 animate-scale-in">
+        <x-user.guide title="Guide" id="business-card">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <x-user.guide-panel title="Your Digital Business Card" color="blue">
+                    Generate a stylish business card with your name, profession, and a QR code that links to your portfolio. Share it digitally or print it for networking events.
+                </x-user.guide-panel>
+                <x-user.guide-panel title="How to Use" color="green">
+                    <strong>1.</strong> Preview your card below<br>
+                    <strong>2.</strong> Click "Download as PNG" to save<br>
+                    <strong>3.</strong> Share via email or messaging apps<br>
+                    <strong>4.</strong> Print for in-person networking<br>
+                    The QR code links directly to your live portfolio.
+                </x-user.guide-panel>
+            </div>
+            <x-user.guide-panel title="Tips" color="gray">
+                • Your portfolio must be live before you can generate a card<br>
+                • The card updates automatically when your profile changes<br>
+                • Print on quality cardstock for a professional feel<br>
+                • Share digitally on LinkedIn or email signatures
+            </x-user.guide-panel>
+        </x-user.guide>
+    </div>
+
     @if(!$portfolioUrl)
         <div class="rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 p-6 text-center">
             <p class="text-amber-700 dark:text-amber-300 font-medium">No portfolio found</p>

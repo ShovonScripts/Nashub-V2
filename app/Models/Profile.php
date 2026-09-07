@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -75,6 +76,20 @@ class Profile extends Model
 
         static::saved(function ($profile) {
             Cache::forget("subdomain.{$profile->slug}");
+        });
+
+        // Auto-delete the showcase image and all uploaded files whenever a profile is deleted.
+        static::deleting(function (Profile $profile) {
+            if ($profile->showcase_image && Storage::disk('public')->exists($profile->showcase_image)) {
+                Storage::disk('public')->delete($profile->showcase_image);
+            }
+
+            foreach ($profile->media()->get() as $media) {
+                if ($media->file_path && Storage::disk('public')->exists($media->file_path)) {
+                    Storage::disk('public')->delete($media->file_path);
+                }
+                $media->delete();
+            }
         });
     }
 

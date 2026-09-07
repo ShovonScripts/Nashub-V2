@@ -49,6 +49,9 @@
     @if($siteSettings['favicon'])
     <link rel="icon" type="image/png" href="{{ asset($siteSettings['favicon']) }}">
     @endif
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     @stack('meta')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -168,16 +171,18 @@
     </div>
     @endif
 
-    <nav id="navbar" role="navigation" aria-label="Main navigation" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+    <nav id="navbar" role="navigation" aria-label="Main navigation" 
+        class="fixed z-50 transition-all duration-500 w-full"
+        :class="scrolled && !open ? 'top-4 left-1/2 -translate-x-1/2 max-w-6xl px-4 sm:px-6' : 'top-0 left-0 right-0'"
         :style="`margin-top: {{ (!empty($siteSettings['announcement_text']) && ($siteSettings['announcement_enabled'] ?? false)) ? '48px' : '0px' }}`"
         x-data="{ open: false, scrolled: false }"
         @scroll.window="scrolled = (window.scrollY > 50)">
         <div class="absolute inset-0 transition-all duration-500"
-            :class="scrolled ? (dark ? 'bg-black backdrop-blur-xl border-b border-white/5 shadow-sm' : 'bg-white/90 backdrop-blur-xl border-b border-black/5 shadow-sm') : (dark ? 'bg-black/80 backdrop-blur-sm' : 'bg-white/40 backdrop-blur-sm')">
+            :class="scrolled && !open ? (dark ? 'bg-[#050505]/80 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl shadow-orange-500/10' : 'bg-white/90 backdrop-blur-xl border border-black/10 rounded-full shadow-2xl') : (dark ? 'bg-black/50 backdrop-blur-md border-b border-white/5' : 'bg-white/50 backdrop-blur-md border-b border-black/5')">
         </div>
-        <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="relative w-full mx-auto transition-all duration-500" :class="scrolled && !open ? 'px-4 lg:px-6' : 'max-w-7xl px-6 lg:px-8'">
             <div class="flex justify-between items-center transition-all duration-500"
-                :class="scrolled ? 'h-16' : 'h-20'">
+                :class="scrolled && !open ? 'h-16' : 'h-20'">
                 <a href="{{ route('home') }}"
                     class="logo-wrap flex items-center gap-3 group relative z-10">
                     <div class="relative">

@@ -20,7 +20,7 @@
                 <p class="text-sm text-gray-500 dark:text-white/40 mt-1">Build your professional portfolio step by step</p>
             </div>
             <div class="flex gap-2">
-                <button @click="showPreview = !showPreview" class="px-4 py-2 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-white/5 transition flex items-center gap-2">
+                <button @click="showPreview = !showPreview" class="px-4 py-2 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/5 transition flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                     <span x-text="showPreview ? 'Edit Mode' : 'Preview Resume'"></span>
                 </button>
@@ -31,11 +31,32 @@
             </div>
         </div>
 
+        {{-- Profile Guide --}}
+        <div x-show="!showPreview" class="mb-6">
+            <x-user.guide title="Guide" id="profile-edit">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <x-user.guide-panel title="Building Your Profile" color="blue">
+                        Your profile is the foundation of your portfolio. Fill in each section carefully — this information will be used to create your website and PDF resume.
+                    </x-user.guide-panel>
+                    <x-user.guide-panel title="Step-by-Step Wizard" color="green">
+                        Follow the 6 steps: Basic Info → Experience → Education → Skills → Projects → Social Links. You can go back and edit any step anytime.
+                    </x-user.guide-panel>
+                </div>
+                <x-user.guide-panel title="Tips for a Great Profile" color="gray">
+                    • Use a professional headshot for your avatar<br>
+                    • Write a compelling bio (2-3 sentences about yourself)<br>
+                    • Add at least 3 skills with proficiency levels<br>
+                    • Include your best projects with links if available<br>
+                    • Add social links so people can connect with you
+                </x-user.guide-panel>
+            </x-user.guide>
+        </div>
+
         {{-- Step tabs --}}
         <div class="flex gap-1 sm:gap-2 overflow-x-auto pb-2" x-show="!showPreview">
             <template x-for="(tab, index) in tabs" :key="tab.key">
                 <button @click="currentStep = index" class="flex items-center gap-2 px-3 sm:px-4 py-3 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all"
-                    :class="currentStep === index ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25' : 'text-gray-500 dark:text-white/40 hover:bg-white/5'">
+                    :class="currentStep === index ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25' : 'text-gray-500 dark:text-white/40 hover:bg-gray-100 dark:hover:bg-white/5'">
                     <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold"
                         :class="currentStep === index ? 'bg-white/20' : (tab.completed ? 'bg-green-500/20 text-green-400' : 'bg-gray-700 dark:bg-white/10')">
                         <template x-if="tab.completed && currentStep !== index && !tab.hasErrors">
@@ -191,7 +212,7 @@
                             Processing...
                         </span>
                     </button>
-                    <button type="button" @click="currentStep = 1" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-white/5 transition">Skip for Now</button>
+                    <button type="button" @click="currentStep = 1" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/5 transition">Skip for Now</button>
                 </div>
             </form>
         </div>
@@ -243,7 +264,7 @@
             <button @click="addExperience()" class="w-full py-3 rounded-xl border-2 border-dashed border-gray-400 dark:border-white/20 text-gray-600 dark:text-white/50 hover:border-orange-500 hover:text-orange-500 transition text-sm font-medium">+ Add Another Experience</button>
 
             <div class="flex gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-white/5">
-                <button @click="currentStep = 0" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-white/5 transition">Back</button>
+                <button @click="currentStep = 0" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/5 transition">Back</button>
                 <button @click="currentStep = 2" class="btn-primary">Continue to Education</button>
             </div>
         </div>
@@ -295,7 +316,7 @@
             <button @click="addEducation()" class="w-full py-3 rounded-xl border-2 border-dashed border-gray-400 dark:border-white/20 text-gray-600 dark:text-white/50 hover:border-orange-500 hover:text-orange-500 transition text-sm font-medium">+ Add Another Education</button>
 
             <div class="flex gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-white/5">
-                <button @click="currentStep = 1" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-white/5 transition">Back</button>
+                <button @click="currentStep = 1" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/5 transition">Back</button>
                 <button @click="currentStep = 3" class="btn-primary">Continue to Skills</button>
             </div>
         </div>
@@ -347,7 +368,7 @@
             <button @click="addSkill()" class="w-full py-3 rounded-xl border-2 border-dashed border-gray-400 dark:border-white/20 text-gray-600 dark:text-white/50 hover:border-orange-500 hover:text-orange-500 transition text-sm font-medium">+ Add Another Skill</button>
 
             <div class="flex gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-white/5">
-                <button @click="currentStep = 2" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-white/5 transition">Back</button>
+                <button @click="currentStep = 2" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/5 transition">Back</button>
                 <button @click="currentStep = 4" class="btn-primary">Continue to Projects</button>
             </div>
         </div>
@@ -398,7 +419,7 @@
             <button @click="addProject()" class="w-full py-3 rounded-xl border-2 border-dashed border-gray-400 dark:border-white/20 text-gray-600 dark:text-white/50 hover:border-orange-500 hover:text-orange-500 transition text-sm font-medium">+ Add Another Project</button>
 
             <div class="flex gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-white/5">
-                <button @click="currentStep = 3" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-white/5 transition">Back</button>
+                <button @click="currentStep = 3" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/5 transition">Back</button>
                 <button @click="currentStep = 5" class="btn-primary">Continue to Social Links</button>
             </div>
         </div>
@@ -448,7 +469,7 @@
             <button @click="addSocialLink()" class="w-full py-3 rounded-xl border-2 border-dashed border-gray-400 dark:border-white/20 text-gray-600 dark:text-white/50 hover:border-orange-500 hover:text-orange-500 transition text-sm font-medium">+ Add Another Link</button>
 
             <div class="flex gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-white/5">
-                <button @click="currentStep = 4" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-white/5 transition">Back</button>
+                <button @click="currentStep = 4" class="px-5 py-3 rounded-xl text-sm font-medium border border-gray-300 dark:border-white/10 text-gray-700 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/5 transition">Back</button>
                 <button @click="showPreview = true" class="btn-primary">Preview Your Resume</button>
             </div>
         </div>

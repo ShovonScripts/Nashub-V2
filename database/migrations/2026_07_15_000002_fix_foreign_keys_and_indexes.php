@@ -9,6 +9,12 @@ return new class extends Migration
 {
     private function foreignKeyExists(string $table, string $constraint): bool
     {
+        // Sqlite (used by the test suite) has no information_schema; use Laravel's schema inspector.
+        if (DB::getDriverName() === 'sqlite') {
+            return collect(Schema::getForeignKeys($table))
+                ->contains(fn ($fk) => ($fk['name'] ?? null) === $constraint);
+        }
+
         return DB::selectOne(
             "SELECT COUNT(*) AS cnt FROM information_schema.TABLE_CONSTRAINTS
              WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ?",
@@ -18,6 +24,11 @@ return new class extends Migration
 
     private function indexExists(string $table, string $index): bool
     {
+        // Sqlite (used by the test suite) has no information_schema; use Laravel's schema inspector.
+        if (DB::getDriverName() === 'sqlite') {
+            return Schema::hasIndex($table, $index);
+        }
+
         return DB::selectOne(
             "SELECT COUNT(*) AS cnt FROM information_schema.STATISTICS
              WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?",

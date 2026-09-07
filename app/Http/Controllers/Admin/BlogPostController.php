@@ -195,6 +195,9 @@ class BlogPostController extends Controller
     public function destroy($id)
     {
         $post = BlogPost::findOrFail($id);
+
+        // The BlogPost model's deleting hook removes the featured image,
+        // OG image and inline editor images not shared with other posts.
         $post->delete();
 
         return back()->with('success', 'Blog post deleted successfully.');

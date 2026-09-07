@@ -97,7 +97,10 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                             Attachments
                         </p>
-                        <p class="text-gray-600 dark:text-white/60 mt-1">You can attach images, PDFs, or other files to help explain your issue. Attachments are displayed inline in the conversation.</p>
+                        <p class="text-gray-600 dark:text-white/60 mt-1">You can attach images, PDFs, or other files to help explain your issue.</p>
+                        <p class="text-xs text-gray-500 dark:text-white/40 mt-2">
+                            <strong>Limits:</strong> 5MB max per file, JPG/PNG/GIF/PDF/DOC/DOCX/TXT only, max 3 files per message
+                        </p>
                     </div>
                 </div>
             </div>
