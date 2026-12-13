@@ -20,9 +20,11 @@ return new class extends Migration
             return;
         }
 
-        Schema::table('support_tokens', function (Blueprint $table) {
-            $table->fullText(['token_number', 'subject']);
-        });
+        if (!Schema::hasIndex('support_tokens', 'ft_support_search') && !Schema::hasIndex('support_tokens', 'support_tokens_token_number_subject_fulltext')) {
+            Schema::table('support_tokens', function (Blueprint $table) {
+                $table->fullText(['token_number', 'subject']);
+            });
+        }
     }
 
     public function down(): void

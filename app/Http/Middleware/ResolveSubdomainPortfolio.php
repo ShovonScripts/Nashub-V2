@@ -13,7 +13,7 @@ class ResolveSubdomainPortfolio
     public function handle(Request $request, Closure $next): Response
     {
         $host = $request->getHost();
-        $baseDomain = env('PORTFOLIO_BASE_DOMAIN', 'nashub.uk');
+        $baseDomain = config('nashub.portfolio_base_domain', 'nashub.uk');
 
         if (str_ends_with($host, '.' . $baseDomain) && $host !== $baseDomain && $host !== 'www.' . $baseDomain) {
             $subdomain = str_replace('.' . $baseDomain, '', $host);

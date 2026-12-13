@@ -21,7 +21,7 @@ return new class extends Migration
             });
 
             Schema::table('payments', function (Blueprint $table) {
-                $table->enum('type', ['setup_fee', 'monthly_renewal', 'major_update', 'additional_update'])->default('pending')->after('amount');
+                $table->enum('type', ['setup_fee', 'monthly_renewal', 'major_update', 'additional_update'])->default('setup_fee')->after('amount');
             });
 
             DB::table('payments')->update(['type' => DB::raw('type_temp')]);
@@ -49,7 +49,7 @@ return new class extends Migration
             });
 
             Schema::table('payments', function (Blueprint $table) {
-                $table->enum('type', ['setup_fee', 'monthly_renewal', 'major_update'])->default('pending')->after('amount');
+                $table->enum('type', ['setup_fee', 'monthly_renewal', 'major_update'])->default('setup_fee')->after('amount');
             });
 
             DB::table('payments')->update(['type' => DB::raw('type_temp')]);

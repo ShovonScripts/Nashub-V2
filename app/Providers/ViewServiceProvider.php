@@ -144,8 +144,11 @@ class ViewServiceProvider extends ServiceProvider
                 $adminPendingUpdateRequestCount = UpdateRequest::where('status', 'pending')->count();
                 $view->with('adminPendingUpdateRequestCount', $adminPendingUpdateRequestCount);
 
-                $adminOpenTicketCount = SupportToken::where('status', SupportToken::STATUS_OPEN)
-                    ->orWhere('last_reply_by', SupportToken::SENDER_USER)
+                $adminOpenTicketCount = SupportToken::whereNotIn('status', [SupportToken::STATUS_RESOLVED, SupportToken::STATUS_CLOSED])
+                    ->where(function ($q) {
+                        $q->where('status', SupportToken::STATUS_OPEN)
+                            ->orWhere('last_reply_by', SupportToken::SENDER_USER);
+                    })
                     ->count();
                 $view->with('adminOpenTicketCount', $adminOpenTicketCount);
 

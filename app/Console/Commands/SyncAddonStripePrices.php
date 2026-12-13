@@ -30,8 +30,7 @@ class SyncAddonStripePrices extends Command
         foreach ($addons as $addon) {
             $this->line("Processing: {$addon->name}...");
 
-            $effectivePrice = $addon->offer_price !== null && $addon->offer_starts_at && $addon->offer_ends_at
-                ? $addon->offer_price : $addon->price;
+            $effectivePrice = $addon->effective_price;
 
             try {
                 $product = $stripe->products->create([

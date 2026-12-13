@@ -27,7 +27,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('applications', function (Blueprint $table) {
-            $table->dropColumn(['build_status', 'build_started_at', 'build_completed_at']);
+            foreach (['build_status', 'build_started_at', 'build_completed_at'] as $column) {
+                if (Schema::hasColumn('applications', $column)) {
+                    $table->dropColumn($column);
+                }
+            }
         });
     }
 };

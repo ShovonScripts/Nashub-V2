@@ -4,6 +4,8 @@ return [
     // Override for the legacy public/uploads directory root (used in tests).
     'uploads_directory' => null,
 
+    'portfolio_base_domain' => env('PORTFOLIO_BASE_DOMAIN', 'nashub.uk'),
+
     'pricing' => [
         'subdomain' => [
             'setup_fee' => 1000,

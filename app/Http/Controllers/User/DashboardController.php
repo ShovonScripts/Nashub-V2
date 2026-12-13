@@ -92,8 +92,8 @@ class DashboardController extends Controller
                 if ($lastMaintenance) {
                     $period = $pricing['maintenance_period'] ?? 'year';
                     $nextPaymentDate = $lastMaintenance->paid_at->add(
-                        $period === 'month' ? 1 : 1,
-                        $period === 'month' ? 'month' : 'year'
+                        $period === 'month' ? 'month' : 'year',
+                        1
                     );
                 } else {
                     $setupPayment = $user->payments()

@@ -28,6 +28,7 @@ class DashboardController extends Controller
         $resolvedTickets = ($ticketStatusCounts['resolved'] ?? 0) + ($ticketStatusCounts['closed'] ?? 0);
 
         $monthlyRevenue = Payment::where('status', 'completed')
+            ->whereYear('paid_at', now()->year)
             ->whereMonth('paid_at', now()->month)
             ->sum('amount');
         $totalRevenue = Payment::where('status', 'completed')->sum('amount');
@@ -57,9 +58,13 @@ class DashboardController extends Controller
             $months->push($now->copy()->subMonths($i)->format('Y-m'));
         }
 
+        $isSqlite = \Illuminate\Support\Facades\DB::getDriverName() === 'sqlite';
+        $paidAtMonthExpr = $isSqlite ? "strftime('%Y-%m', paid_at)" : "DATE_FORMAT(paid_at, '%Y-%m')";
+        $createdAtMonthExpr = $isSqlite ? "strftime('%Y-%m', created_at)" : "DATE_FORMAT(created_at, '%Y-%m')";
+
         $monthlyRevenueRaw = Payment::where('status', 'completed')
             ->where('paid_at', '>=', $now->copy()->subMonths(11)->startOfMonth())
-            ->selectRaw("DATE_FORMAT(paid_at, '%Y-%m') as month, SUM(amount) as total")
+            ->selectRaw("{$paidAtMonthExpr} as month, SUM(amount) as total")
             ->groupBy('month')
             ->orderBy('month')
             ->pluck('total', 'month');
@@ -68,7 +73,7 @@ class DashboardController extends Controller
 
         $monthlyUsersRaw = User::where('role', 'user')
             ->where('created_at', '>=', $now->copy()->subMonths(11)->startOfMonth())
-            ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, COUNT(*) as total")
+            ->selectRaw("{$createdAtMonthExpr} as month, COUNT(*) as total")
             ->groupBy('month')
             ->orderBy('month')
             ->pluck('total', 'month');

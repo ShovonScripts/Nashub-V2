@@ -27,6 +27,7 @@
             @enderror
         </div>
         <div class="flex items-center gap-3">
+            <input type="hidden" name="approved" value="0">
             <input type="checkbox" name="approved" id="approved" value="1" {{ old('approved', $testimonial->approved) ? 'checked' : '' }}
                 class="w-4 h-4 rounded border-gray-300 dark:border-white/10 text-orange-500 focus:ring-orange-500">
             <label for="approved" class="text-sm">Approved (visible on frontend)</label>

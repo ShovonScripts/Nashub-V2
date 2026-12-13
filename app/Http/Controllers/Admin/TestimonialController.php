@@ -82,7 +82,7 @@ class TestimonialController extends Controller
     {
         $data = $request->validated();
         $data['user_id'] = auth()->id();
-        $data['approved'] = false;
+        $data['approved'] = $request->boolean('approved');
         Testimonial::create($data);
         return redirect()->route('admin.testimonials.index')
             ->with('success', 'Testimonial created and pending approval.');
@@ -102,6 +102,7 @@ class TestimonialController extends Controller
             'content'     => 'required|string',
             'approved'    => 'sometimes|boolean',
         ]);
+        $data['approved'] = $request->boolean('approved');
         $testimonial->update($data);
         return redirect()->route('admin.testimonials.index')
             ->with('success', 'Testimonial updated.');

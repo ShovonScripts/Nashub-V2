@@ -593,17 +593,17 @@ function profileWizard() {
             $mapSection = function($type, $default) use ($existingData) {
                 $items = $existingData[$type] ?? collect();
                 if ($items->isEmpty()) {
-                    return json_encode([$default]);
+                    return [$default];
                 }
-                return $items->toJson();
+                return $items->values()->all();
             };
         @endphp
 
-        experiences: {!! $mapSection('experience', ['section_id' => null, 'title' => '', 'organization' => '', 'period' => '', 'description' => '']) !!},
-        education: {!! $mapSection('education', ['section_id' => null, 'title' => '', 'organization' => '', 'period' => '', 'description' => '']) !!},
-        skills: {!! $mapSection('skills', ['section_id' => null, 'name' => '', 'level' => 'Intermediate']) !!},
-        projects: {!! $mapSection('projects', ['section_id' => null, 'title' => '', 'description' => '', 'link' => '', 'technologies' => '']) !!},
-        socialLinks: {!! $mapSection('social_links', ['section_id' => null, 'platform' => '', 'url' => '']) !!},
+        experiences: @json($mapSection('experience', ['section_id' => null, 'title' => '', 'organization' => '', 'period' => '', 'description' => ''])),
+        education: @json($mapSection('education', ['section_id' => null, 'title' => '', 'organization' => '', 'period' => '', 'description' => ''])),
+        skills: @json($mapSection('skills', ['section_id' => null, 'name' => '', 'level' => 'Intermediate'])),
+        projects: @json($mapSection('projects', ['section_id' => null, 'title' => '', 'description' => '', 'link' => '', 'technologies' => ''])),
+        socialLinks: @json($mapSection('social_links', ['section_id' => null, 'platform' => '', 'url' => ''])),
 
         get csrfToken() {
             return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';

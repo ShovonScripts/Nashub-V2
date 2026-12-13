@@ -22,16 +22,7 @@ class AutoCloseResolvedTickets extends Command
             ]);
 
         if ($count > 0) {
-            AdminAudit::create([
-                'user_id' => null,
-                'action' => 'auto_close_tickets',
-                'model_type' => SupportToken::class,
-                'model_id' => null,
-                'old_values' => ['status' => 'resolved'],
-                'new_values' => ['status' => 'closed', 'count' => $count],
-                'ip_address' => null,
-                'user_agent' => 'AutoCloseResolvedTickets command',
-            ]);
+            \Illuminate\Support\Facades\Log::info("AutoCloseResolvedTickets: auto-closed {$count} resolved support ticket(s).");
         }
 
         $this->info("Auto-closed {$count} resolved support ticket(s).");

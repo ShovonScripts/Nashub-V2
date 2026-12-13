@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AddonUser;
 use App\Models\Application;
 use App\Models\Payment;
+use App\Models\ReferralCreditUsage;
 use App\Models\Setting;
 use App\Services\EmailNotificationService;
 use App\Services\ReferralCreditService;
@@ -128,6 +129,8 @@ class PaymentController extends Controller
             $plan = 'subdomain';
         }
 
+        $referralUsages = [];
+
         try {
             $result = match ($type) {
                 Payment::TYPE_SETUP_FEE => $this->setupFeeAction->execute($user, $plan, $addonIds, $couponCode),
@@ -167,6 +170,7 @@ class PaymentController extends Controller
             return redirect()->route('user.payments.index')
                 ->with('success', 'Free add-ons have been added to your account.');
         } catch (\Exception $e) {
+            $this->referralCreditService->release($referralUsages);
             return back()->withErrors(['error' => 'Payment failed: ' . $e->getMessage()]);
         }
     }
@@ -395,6 +399,12 @@ class PaymentController extends Controller
             ->get();
 
         foreach ($pendingPayments as $payment) {
+            $pendingUsages = ReferralCreditUsage::where('payment_id', $payment->id)
+                ->where('status', ReferralCreditUsage::STATUS_PENDING)
+                ->get()
+                ->all();
+            $this->referralCreditService->release($pendingUsages);
+
             AddonUser::where('payment_id', $payment->id)->delete();
             $payment->delete();
         }

@@ -74,7 +74,7 @@ class User extends Authenticatable implements MustVerifyEmail
         $url = route('password.reset', [
             'token' => $token,
             'email' => $this->email,
-        ], false);
+        ]);
 
         $this->notify(new \App\Notifications\PasswordResetNotification($url));
     }

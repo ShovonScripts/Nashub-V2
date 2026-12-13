@@ -227,7 +227,7 @@ class BlogPostController extends Controller
     public function approveComment($postId, $commentId)
     {
         $comment = BlogPost::findOrFail($postId)
-            ->comments()
+            ->allComments()
             ->findOrFail($commentId);
         $comment->update(['status' => 'approved']);
 
@@ -237,7 +237,7 @@ class BlogPostController extends Controller
     public function rejectComment($postId, $commentId)
     {
         $comment = BlogPost::findOrFail($postId)
-            ->comments()
+            ->allComments()
             ->findOrFail($commentId);
         $comment->update(['status' => 'rejected']);
 
@@ -247,7 +247,7 @@ class BlogPostController extends Controller
     public function destroyComment($postId, $commentId)
     {
         $comment = BlogPost::findOrFail($postId)
-            ->comments()
+            ->allComments()
             ->findOrFail($commentId);
         $comment->delete();
 

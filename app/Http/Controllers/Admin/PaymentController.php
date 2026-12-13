@@ -34,6 +34,7 @@ class PaymentController extends Controller
         $payments = $query->latest()->paginate(20);
         $totalRevenue = Payment::where('status', 'completed')->sum('amount');
         $monthlyRevenue = Payment::where('status', 'completed')
+            ->whereYear('paid_at', now()->year)
             ->whereMonth('paid_at', now()->month)
             ->sum('amount');
 

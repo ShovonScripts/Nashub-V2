@@ -37,12 +37,18 @@ class SupportTokenController extends Controller
 
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->whereRaw('MATCH(token_number, subject) AGAINST(? IN BOOLEAN MODE)', [$search])
-                  ->orWhereHas('user', function ($u) use ($search) {
-                      $u->where('name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%");
-                  });
+            $sanitizedSearch = trim((string) preg_replace('/[+\-*~<>@()"\']+/', ' ', $search));
+            $query->where(function ($q) use ($search, $sanitizedSearch) {
+                if ($sanitizedSearch !== '') {
+                    $q->whereRaw('MATCH(token_number, subject) AGAINST(? IN BOOLEAN MODE)', [$sanitizedSearch]);
+                } else {
+                    $q->where('token_number', 'like', "%{$search}%")
+                      ->orWhere('subject', 'like', "%{$search}%");
+                }
+                $q->orWhereHas('user', function ($u) use ($search) {
+                    $u->where('name', 'like', "%{$search}%")
+                      ->orWhere('email', 'like', "%{$search}%");
+                });
             });
         }
 

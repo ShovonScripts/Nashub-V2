@@ -35,7 +35,7 @@ class LogAdminAudit
             'model_type' => $route->getActionMethod() ?? 'unknown',
             'model_id' => $modelId,
             'old_values' => null,
-            'new_values' => json_encode($request->except(['_token', '_method', 'password', 'password_confirmation'])),
+            'new_values' => $request->except(['_token', '_method', 'password', 'password_confirmation']),
             'ip_address' => $request->ip(),
             'user_agent' => $request->userAgent(),
         ]);

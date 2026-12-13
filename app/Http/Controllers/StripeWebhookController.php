@@ -98,16 +98,18 @@ class StripeWebhookController extends Controller
         $customerId = $invoice['customer'] ?? null;
         $paymentIntent = $invoice['payment_intent'] ?? null;
 
-        $existing = Payment::where('stripe_payment_intent_id', $paymentIntent)
-            ->where('type', Payment::TYPE_MAINTENANCE)
-            ->where('status', Payment::STATUS_COMPLETED)
-            ->exists();
+        if ($paymentIntent) {
+            $existing = Payment::where('stripe_payment_intent_id', $paymentIntent)
+                ->where('type', Payment::TYPE_MAINTENANCE)
+                ->where('status', Payment::STATUS_COMPLETED)
+                ->exists();
 
-        if ($existing) {
-            Log::info('Invoice already recorded (idempotent skip)', [
-                'payment_intent' => $paymentIntent,
-            ]);
-            return;
+            if ($existing) {
+                Log::info('Invoice already recorded (idempotent skip)', [
+                    'payment_intent' => $paymentIntent,
+                ]);
+                return;
+            }
         }
 
         $user = User::where('stripe_id', $customerId)->first();
@@ -151,13 +153,15 @@ class StripeWebhookController extends Controller
         $customerId = $invoice['customer'] ?? null;
         $paymentIntent = $invoice['payment_intent'] ?? null;
 
-        $existing = Payment::where('stripe_payment_intent_id', $paymentIntent)
-            ->where('type', Payment::TYPE_MAINTENANCE)
-            ->where('status', Payment::STATUS_FAILED)
-            ->exists();
+        if ($paymentIntent) {
+            $existing = Payment::where('stripe_payment_intent_id', $paymentIntent)
+                ->where('type', Payment::TYPE_MAINTENANCE)
+                ->where('status', Payment::STATUS_FAILED)
+                ->exists();
 
-        if ($existing) {
-            return;
+            if ($existing) {
+                return;
+            }
         }
 
         $user = User::where('stripe_id', $customerId)->first();

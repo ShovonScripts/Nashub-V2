@@ -211,6 +211,11 @@ class ReferralService
 
     public function finalizeReferral(Referral $referral): void
     {
+        if ($referral->is_fraud) {
+            $referral->update(['status' => Referral::STATUS_CANCELLED]);
+            return;
+        }
+
         $referred = $referral->referredUser;
 
         $eligible = $referred

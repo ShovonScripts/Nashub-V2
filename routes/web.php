@@ -50,7 +50,7 @@ use App\Http\Controllers\Admin\WebsiteRequestController as AdminWebsiteRequestCo
 // ─────────────────────────────
 
 // Subdomain portfolio routes (moved from global web middleware — only runs on *.nashub.uk)
-Route::domain('{subdomain}.' . env('PORTFOLIO_BASE_DOMAIN', 'nashub.uk'))
+Route::domain('{subdomain}.' . config('nashub.portfolio_base_domain', 'nashub.uk'))
     ->middleware(['subdomain', 'throttle:subdomain'])
     ->group(function () {
         Route::any('/{path?}', function () {
@@ -169,6 +169,9 @@ Route::middleware(['auth', 'verified'])->prefix('user')->name('user.')->group(fu
     Route::get('/help', [\App\Http\Controllers\User\HelpCenterController::class, 'index'])->name('help');
 });
 
+// Impersonation leave route must be accessible while impersonating a non-admin user
+Route::middleware(['auth', 'verified'])->get('/admin/impersonate/leave', [AdminUserController::class, 'leaveImpersonation'])->name('admin.users.impersonate.leave');
+
 // ─────────────────────────────
 // ADMIN PANEL
 // ─────────────────────────────
@@ -198,7 +201,6 @@ Route::middleware(['auth', 'verified', 'admin', 'throttle:admin', 'log.admin.aud
     Route::resource('users', AdminUserController::class);
     Route::post('/users/{id}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');
     Route::post('/users/{id}/impersonate', [AdminUserController::class, 'impersonate'])->name('users.impersonate');
-    Route::get('/impersonate/leave', [AdminUserController::class, 'leaveImpersonation'])->name('users.impersonate.leave');
 
     Route::resource('admins', AdminAdminController::class)->except(['show']);
     Route::post('/admins/{id}/toggle-status', [AdminAdminController::class, 'toggleStatus'])->name('admins.toggle-status');

@@ -99,7 +99,8 @@ class ApplicationController extends Controller
 
     public function destroy($id)
     {
-        $application = Application::where('user_id', auth()->id())
+        $application = Application::where('id', $id)
+            ->where('user_id', auth()->id())
             ->where('status', Application::STATUS_SUBMITTED)
             ->where('submitted_at', '>', now()->subHours(1))
             ->first();

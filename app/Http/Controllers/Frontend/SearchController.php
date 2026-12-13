@@ -36,11 +36,13 @@ class SearchController extends Controller
 
     private function toBooleanQuery(string $q): string
     {
-        $terms = preg_split('/\s+/', $q);
+        $sanitized = preg_replace('/[+\-*~<>@()"\']+/', ' ', $q);
+        $terms = preg_split('/\s+/', trim((string) $sanitized));
         $terms = array_filter($terms, fn($t) => strlen($t) >= 2);
         $terms = array_slice($terms, 0, 5);
         if (empty($terms)) {
-            return '+' . str_replace(['"', "'"], '', $q) . '*';
+            $fallback = trim((string) $sanitized);
+            return $fallback !== '' ? '+' . $fallback . '*' : '';
         }
         return '+' . implode('* +', $terms) . '*';
     }

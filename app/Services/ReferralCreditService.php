@@ -99,21 +99,26 @@ class ReferralCreditService
         $result->discountAmount += $credit;
         $result->finalAmount = max(0, $result->finalAmount - $credit);
 
-        $totalOriginal = $result->originalAmount > 0 ? $result->originalAmount : $result->finalAmount + $credit;
+        $totalRemaining = array_sum(array_map(
+            fn ($d) => max(0, ($d['amount'] ?? 0) - ($d['discount_amount'] ?? 0)),
+            $result->paymentsData
+        ));
         $allocated = 0;
         $count = count($result->paymentsData);
 
         foreach ($result->paymentsData as $i => &$data) {
             $itemAmount = $data['amount'] ?? 0;
-            $itemShare = ($totalOriginal > 0 && $i < $count - 1)
-                ? (int) round($itemAmount * $credit / $totalOriginal)
+            $itemPayable = max(0, $itemAmount - ($data['discount_amount'] ?? 0));
+
+            $itemShare = ($totalRemaining > 0 && $i < $count - 1)
+                ? (int) round($itemPayable * $credit / $totalRemaining)
                 : 0;
 
             if ($i === $count - 1) {
                 $itemShare = $credit - $allocated;
             }
 
-            $itemShare = min($itemShare, $itemAmount);
+            $itemShare = min($itemShare, $itemPayable);
             $allocated += $itemShare;
 
             $data['discount_amount'] = ($data['discount_amount'] ?? 0) + $itemShare;
