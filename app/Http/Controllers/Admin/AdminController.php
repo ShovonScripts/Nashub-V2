@@ -32,7 +32,7 @@ class AdminController extends Controller
         $validated['email_verified_at'] = now();
 
         $admin = User::create($validated);
-        $admin->update(['role' => 'admin']);
+        $admin->forceFill(['role' => 'admin'])->save();
 
         return redirect()->route('admin.admins.index')->with('success', 'Admin created successfully.');
     }
